@@ -52,6 +52,27 @@ export const enableAllTenantLanguages = async (tenantId: string): Promise<void> 
   });
 };
 
+// disables all languages except german on a tenant. if the tenant is shared
+// with other tests (sagw, not-sagw), restore the languages afterwards with
+// enableAllTenantLanguages.
+export const enableOnlyGermanOnTenant = async (tenantId: string): Promise<void> => {
+  const payload = await getPayloadCached();
+
+  await payload.update({
+    collection: 'tenants',
+    data: {
+      languages: {
+        de: true,
+        en: false,
+        fr: false,
+        it: false,
+      },
+    },
+    id: tenantId,
+    overrideAccess: true,
+  });
+};
+
 const findTenantNonSagw = async (): Promise<string | null> => {
   const payload = await getPayloadCached();
 
