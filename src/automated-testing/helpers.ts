@@ -26,6 +26,29 @@ export const filterA11yStories = (stories: IndexEntry[]): IndexEntry[] => storie
   return a11yCheck && !isDocs;
 });
 
+// Workaround for the Firefox build shipped with Playwright 1.65
+// (Firefox 159): the page randomly crashes ("Page crashed") during the axe
+// scan of stories where axe computes an accessible name from
+// aria-labelledby (Pagination <nav>, Notification <button>). The trigger
+// is axe reading the reflected property (element.ariaLabelledByElements)
+// before it falls back to the attribute.
+// Hiding the reflected aria element properties makes axe resolve the ids
+// from the attribute instead, which yields the same result for us, since
+// we only ever set these relations via attributes.
+// Has to be called before navigating. Remove once Firefox is fixed.
+export const disableAriaElementReflection = async (page: Page): Promise<void> => {
+  await page.addInitScript(() => {
+    Object.getOwnPropertyNames(Element.prototype)
+      .filter((prop) => (/^aria\w+Elements?$/u).test(prop))
+      .forEach((prop) => {
+        Object.defineProperty(Element.prototype, prop, {
+          configurable: true,
+          get: () => null,
+        });
+      });
+  });
+};
+
 export const navigate = async (
   page: Page,
   id: string,
