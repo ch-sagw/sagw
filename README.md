@@ -120,7 +120,14 @@ npm run test:watch
 
 Playwright UI will then be available under the url http://localhost:8080/.
 
-To run the frontend tests and let Playwright overwrite all failing screenshots with new baselines, run `npm run test:fe -- -- --update-snapshots=changed` (the double `--` forwards the flag through npm and docker compose to Playwright).
+To run the tests and let Playwright overwrite all failing screenshots with new baselines, append `-- -- --update-snapshots=changed` (the double `--` forwards the flag through npm and docker compose to Playwright):
+
+```bash
+npm run test:fe -- -- --update-snapshots=changed
+npm run test:be -- -- --update-snapshots=changed
+```
+
+Review the changed screenshots before committing: every failing screenshot is accepted as the new baseline.
 
 ### Lint
 
