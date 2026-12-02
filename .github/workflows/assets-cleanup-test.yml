@@ -1,6 +1,6 @@
-# Goal: trigger the assets cleanup job on the test environment every night.
+# Goal: trigger the assets cleanup job on the test environment once a month.
 # Vercel Env: test (custom environment)
-# Runs on: schedule (nightly) and manually via workflow_dispatch
+# Runs on: schedule (25th of every month) and manually via workflow_dispatch
 #
 # Background: Vercel Cron only runs on production deployments. The test
 # environment is a custom Vercel environment, therefore we trigger the
@@ -15,8 +15,8 @@ permissions:
   contents: read
 on:
   schedule:
-    # 02:00 UTC every night
-    - cron: '0 5 * * *'
+    # 05:00 UTC on the 25th of every month
+    - cron: '0 5 25 * *'
   workflow_dispatch:
 jobs:
   trigger:
