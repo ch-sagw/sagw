@@ -156,6 +156,10 @@ export const GET = async (req: NextRequest): Promise<Response> => {
     const launchArgs = process.env.VERCEL
       ? [
         ...chromium.args,
+
+        // @sparticuz/chromium >= 158 no longer sets this flag by default.
+        // Keep the renderer in the browser process, as before the update.
+        '--single-process',
         '--disable-web-security',
         '--hide-scrollbars',
       ]
