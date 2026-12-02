@@ -21,27 +21,34 @@ export type InterfaceFilterListPropTypes = {
 
 export const FilterList = ({
   filterListItems,
-}: InterfaceFilterListPropTypes): React.JSX.Element => (
-  <ul
-    className={styles.filterList}
-    data-test-id='filter-list'
-  >
-    {filterListItems.map((
-      filter: InterfaceFilterPropTypes,
-      id: number,
-    ) => (
-      <li
-        className={styles.filterListItem}
-        key={id}
-      >
-        <Filter
-          filterItems={filter.filterItems}
-          labelText={filter.labelText}
-          name={filter.name}
-          type={filter.type}
-          onValueChangeAction={filter.onValueChangeAction}
-        />
-      </li>
-    ))}
-  </ul>
-);
+}: InterfaceFilterListPropTypes): React.JSX.Element | null => {
+  // never render an empty list
+  if (filterListItems.length === 0) {
+    return null;
+  }
+
+  return (
+    <ul
+      className={styles.filterList}
+      data-test-id='filter-list'
+    >
+      {filterListItems.map((
+        filter: InterfaceFilterPropTypes,
+        id: number,
+      ) => (
+        <li
+          className={styles.filterListItem}
+          key={id}
+        >
+          <Filter
+            filterItems={filter.filterItems}
+            labelText={filter.labelText}
+            name={filter.name}
+            type={filter.type}
+            onValueChangeAction={filter.onValueChangeAction}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+};
