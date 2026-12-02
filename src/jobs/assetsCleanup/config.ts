@@ -35,7 +35,7 @@ const assetsCleanupFallbackMail = 'vorhall23@gmail.com';
 export const assetsCleanupDefaults = {
   maxDeleteAbsolute: 50,
   maxDeletePercent: 25,
-  minAgeDaysNonProd: 1,
+  minAgeDaysNonProd: 21,
   minAgeDaysProd: 21,
 
   // the percent fuse only makes sense with a minimum amount of candidates.

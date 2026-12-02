@@ -12,7 +12,7 @@ The job is built around one rule: **an asset that is still in use is never delet
 ## What happens?
 
 - **Production:** on the 1st of every month (03:00 UTC) the job runs and deletes assets which have been unused for **at least 3 weeks**.
-- **Test environment:** on the 25th of every month (05:00 UTC), assets unused for **at least 1 day** are deleted.
+- **Test environment:** on the 25th of every month (05:00 UTC), assets unused for **at least 3 weeks** are deleted.
 
 After each run you receive a mail with a detailed report for your tenant: which assets were deleted, which ones were kept and why. On production the mail goes to the admins of each tenant, on the test environment to a single technical address.
 
@@ -27,7 +27,7 @@ An asset is considered in use (and is therefore kept) if it is referenced anywhe
 - **URLs pasted as text:** if the URL of an asset was copied and pasted into a text (link, rich text, external link, redirect, ...), the asset is kept
 - documents which are currently being edited (locked) by someone
 
-Additionally, the job never deletes assets that were uploaded or changed recently (3 weeks on production, 1 day on test). This gives editors time to upload something first and place it on a page later.
+Additionally, the job never deletes assets that were uploaded or changed recently (within the last 3 weeks, on production and on test). This gives editors time to upload something first and place it on a page later.
 
 ## What does the job delete?
 
@@ -91,7 +91,7 @@ If something went wrong, the Slack message makes it obvious:
 
 | | prod | test | local (`npm run dev`) | playwright |
 |-|-|-|-|-|
-| Safety window | 21 days (can only be extended) | 1 day | 1 day | 1 day |
+| Safety window | 21 days (can only be extended) | 21 days | 21 days | 21 days |
 | Delete mode | only with `ASSETS_CLEANUP_MODE=delete` | only with `ASSETS_CLEANUP_MODE=delete` | task input `mode: 'delete'` or env var | task input `mode: 'delete'` |
 | Fuse limits | env vars set the limits, task input can only tighten | env vars set the limits, task input can only tighten | free | free |
 | Mail | tenant admins (fallback super admins, fallback `vorhall23@gmail.com`) | one combined mail to `vorhall23@gmail.com` | one combined mail to `vorhall23@gmail.com` | off (unless `notify: true`) |
