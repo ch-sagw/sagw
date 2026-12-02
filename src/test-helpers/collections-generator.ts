@@ -1833,11 +1833,10 @@ interface InterfaceGeneratePublicationTopicsAndTypes {
 
 export const generatePublicationTopicsAndTypes = async ({
   tenant,
-  isSagw = true,
+  isSagw,
 }: {
   tenant: string;
-  isSagw?: boolean;
-  addRedirects?: boolean,
+  isSagw: boolean;
 }): Promise<InterfaceGeneratePublicationTopicsAndTypes> => {
   const payload = await getPayloadCached();
 
