@@ -492,6 +492,12 @@ export const HeaderComponent = (props: InterfaceHeaderComponentPropTypes): React
 
   // --- Render Helpers
 
+  // Hide language navigation when there
+  // are not at least two enabled locales
+  const showLangnav = props.enabledLocales.length > 1;
+
+  const showMetanav = Boolean(props.metanav?.metaLinks && props.metanav.metaLinks.length > 0);
+
   const renderColorMode = (): ColorMode => {
     let {
       colorMode,
@@ -507,7 +513,7 @@ export const HeaderComponent = (props: InterfaceHeaderComponentPropTypes): React
   };
 
   const metanavRender = (): React.JSX.Element => {
-    if (props.metanav?.metaLinks && props.metanav.metaLinks?.length > 0) {
+    if (showMetanav) {
       return (
         <div
           ref={metanavRef}
@@ -516,7 +522,7 @@ export const HeaderComponent = (props: InterfaceHeaderComponentPropTypes): React
             : ''}`}
         >
           <Metanav
-            items={props.metanav.metaLinks?.map((item) => {
+            items={props.metanav?.metaLinks?.map((item) => {
 
               const tabindex = didScroll
                 ? -1
@@ -565,9 +571,7 @@ export const HeaderComponent = (props: InterfaceHeaderComponentPropTypes): React
   };
 
   const langnavRender = (): React.JSX.Element => {
-    // Hide language navigation when there
-    // are not at least two enabled locales
-    if (props.enabledLocales.length < 2) {
+    if (!showLangnav) {
       return <Fragment />;
     }
 
@@ -757,9 +761,13 @@ export const HeaderComponent = (props: InterfaceHeaderComponentPropTypes): React
             <div className={styles.mobileMenuWrapper}>
               {navigationRender()}
 
-              <div
-                className={`${styles.horizontalLine} ${styles[renderColorMode()]}`}
-              ></div>
+              {/* the line separates the navigation from langnav and
+                  metanav, so it is of no use if both are missing */}
+              {(showLangnav || showMetanav) &&
+                <div
+                  className={`${styles.horizontalLine} ${styles[renderColorMode()]}`}
+                ></div>
+              }
 
               {langnavRender()}
               {metanavRender()}
