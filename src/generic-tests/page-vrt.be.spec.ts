@@ -6,7 +6,10 @@ import {
 } from '@/seed/test-data/deleteData';
 import { getPayloadCached } from '@/utilities/getPayloadCached';
 import {
+  enableAllTenantLanguages,
+  enableOnlyGermanOnTenant,
   generateTenant,
+  getTenant,
   getTenantId,
 } from '@/test-helpers/tenant-generator';
 import {
@@ -4468,6 +4471,79 @@ test.describe('error page', () => {
 
     await page.goto(`http://localhost:3000/de/tenant-${time}/some-random-page-that-does-not-exist`);
     await page.waitForLoadState('networkidle');
+
+    await expect(page)
+      .toHaveScreenshot({
+        fullPage: true,
+      });
+  });
+});
+
+// The language navigation in the header is only rendered if a tenant has
+// more than one language enabled.
+test.describe('header with single language', () => {
+  beforeEachAcceptCookies();
+
+  // the sagw test reduces the languages of the seeded sagw tenant
+  test.afterEach(async () => {
+    const tenant = await getTenant();
+
+    if (tenant) {
+      await enableAllTenantLanguages(tenant);
+    }
+  });
+
+  test('sagw', async ({
+    page,
+  }) => {
+    await regenerateAllGenericData();
+
+    const time = (new Date())
+      .getTime();
+
+    const tenant = await getTenantId({
+      isSagw: true,
+      time,
+    });
+
+    await enableOnlyGermanOnTenant(tenant);
+
+    await page.goto('http://localhost:3000/de/impressum');
+    await page.waitForLoadState('networkidle');
+
+    // guard the baseline: the language navigation may not be rendered
+    await expect(page.getByTestId('langnav'))
+      .toHaveCount(0);
+
+    await expect(page)
+      .toHaveScreenshot({
+        fullPage: true,
+      });
+  });
+
+  test('non-sagw', async ({
+    page,
+  }) => {
+    const time = (new Date())
+      .getTime();
+
+    const tenant = await generateTenant({
+      slug: `tenant-${time}`,
+    });
+
+    await getHomeId({
+      isSagw: false,
+      tenant: tenant.id,
+    });
+
+    await enableOnlyGermanOnTenant(tenant.id);
+
+    await page.goto(`http://localhost:3000/de/tenant-${time}/impressum`);
+    await page.waitForLoadState('networkidle');
+
+    // guard the baseline: the language navigation may not be rendered
+    await expect(page.getByTestId('langnav'))
+      .toHaveCount(0);
 
     await expect(page)
       .toHaveScreenshot({

@@ -210,6 +210,31 @@ export const HeaderWithoutMetanav: StrictStory = {
   render: (args) => render(args),
 };
 
+export const HeaderWithoutLangnav: StrictStory = {
+  args: {
+    ...defaultArgs,
+    enabledLocales: ['de'],
+    localeUrls: {
+      de: '/de',
+    },
+  },
+  render: (args) => render(args),
+};
+
+export const HeaderWithoutLangnavAndMetanav: StrictStory = {
+  args: {
+    ...defaultArgs,
+    enabledLocales: ['de'],
+    localeUrls: {
+      de: '/de',
+    },
+    metanav: {
+      metaLinks: [],
+    },
+  },
+  render: (args) => render(args),
+};
+
 export const HeaderWithoutLevel2: StrictStory = {
   args: {
     ...argsWithoutLevel2,

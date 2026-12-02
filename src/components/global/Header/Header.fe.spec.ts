@@ -105,6 +105,39 @@ test('hides menu', async ({
     });
 });
 
+// --- Mobile menu without langnav and metanav
+
+test('opens menu without langnav and metanav', async ({
+  page,
+}, workerInfo) => {
+  if (workerInfo.project.name === 'chromium-400' || workerInfo.project.name === 'chromium-700') {
+    // The divider line would be rendered below the navigation, which is
+    // outside of the default 300px test viewport. Make room, so that the
+    // end of the mobile menu is part of the screenshot.
+    const viewport = page.viewportSize();
+
+    if (viewport) {
+      await page.setViewportSize({
+        height: 800,
+        width: viewport.width,
+      });
+    }
+
+    await navigate(page, 'components-global-header--header-without-langnav-and-metanav');
+
+    const elem = await page.getByTestId('header');
+    const menuButton = elem.getByTestId('menuButton');
+
+    await menuButton.click();
+
+    await expect(page)
+      .toHaveScreenshot({
+        animations: 'disabled',
+        fullPage: false,
+      });
+  }
+});
+
 // --- Info Text
 
 test('Correctly shows info text for navItem', async ({
