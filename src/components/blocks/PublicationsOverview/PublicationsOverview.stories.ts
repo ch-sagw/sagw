@@ -133,3 +133,33 @@ export const FewItems: StrictStory = {
     title: 'Latest News',
   },
 };
+
+export const OneFilterHidden: StrictStory = {
+  args: {
+    colorMode: 'white',
+    filterItems: {
+      topics: filterListItems.topics,
+      types: filterListItems.types.slice(0, 1),
+    },
+    paginationTitle: 'Pagination',
+    publicationItems: Array.from({
+      length: 25,
+    }, () => publicationItem),
+    title: 'Publikationen',
+  },
+};
+
+export const BothFiltersHidden: StrictStory = {
+  args: {
+    colorMode: 'white',
+    filterItems: {
+      topics: filterListItems.topics.slice(0, 1),
+      types: filterListItems.types.slice(0, 1),
+    },
+    paginationTitle: 'Pagination',
+    publicationItems: Array.from({
+      length: 25,
+    }, () => publicationItem),
+    title: 'Publikationen',
+  },
+};

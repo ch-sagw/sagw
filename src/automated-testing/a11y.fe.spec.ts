@@ -6,6 +6,7 @@ import Axe from '@axe-core/playwright';
 import { IndexEntry } from 'storybook/internal/types';
 
 import {
+  disableAriaElementReflection,
   filterA11yStories,
   navigate,
 } from '@/automated-testing/helpers';
@@ -20,8 +21,13 @@ try {
   // for await (const story of a11yStories) {
   a11yStories.forEach((story) => {
     test(story.id, async ({
+      browserName,
       page,
     }, meta) => {
+      if (browserName === 'firefox') {
+        await disableAriaElementReflection(page);
+      }
+
       await navigate(page, meta.title);
 
       const elem = await page.getByTestId(vrtConfig.testid);

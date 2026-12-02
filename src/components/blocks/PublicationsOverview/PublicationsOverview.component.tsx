@@ -70,23 +70,36 @@ const PublicationsOverviewContent = ({
     pageChangeRef.current?.(1);
   };
 
+  // A filter which offers nothing but the default "all" option is of no
+  // use, so we only show filters with more entries than that.
+  const showTopicsFilter = filterItems.topics.length > 1;
+  const showTypesFilter = filterItems.types.length > 1;
+
   // Prepare filter data
   const filterData: InterfaceFilterListPropTypes = {
     filterListItems: [
-      {
-        filterItems: filterItems.topics,
-        labelText: publicationFiltersLabels('publicationTopicsLabel'),
-        name: 'publication-topics',
-        onValueChangeAction: handleTopicChange,
-        type: 'staticSelect',
-      },
-      {
-        filterItems: filterItems.types,
-        labelText: publicationFiltersLabels('publicationTypesLabel'),
-        name: 'publication-types',
-        onValueChangeAction: handleTypeChange,
-        type: 'staticSelect',
-      },
+      ...(showTopicsFilter
+        ? [
+          {
+            filterItems: filterItems.topics,
+            labelText: publicationFiltersLabels('publicationTopicsLabel'),
+            name: 'publication-topics',
+            onValueChangeAction: handleTopicChange,
+            type: 'staticSelect' as const,
+          },
+        ]
+        : []),
+      ...(showTypesFilter
+        ? [
+          {
+            filterItems: filterItems.types,
+            labelText: publicationFiltersLabels('publicationTypesLabel'),
+            name: 'publication-types',
+            onValueChangeAction: handleTypeChange,
+            type: 'staticSelect' as const,
+          },
+        ]
+        : []),
     ],
   };
 

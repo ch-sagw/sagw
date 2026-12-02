@@ -22,6 +22,7 @@ import {
   generateOverviewPage,
   generateProjectDetailPage,
   generatePublicationDetailPage,
+  generatePublicationTopicsAndTypes,
   generateRegularForm, getHomeId,
   regenerateAllGenericData,
 } from '@/test-helpers/collections-generator';
@@ -2505,12 +2506,22 @@ const setupOverviewWithMagazineOverview = async ({
   });
 };
 
+// A filter is only rendered if it has more entries than the default
+// "all" option. With `filters` we control which of the collections get
+// an entry, and therefore which filters show up:
+// - topicsAndTypes: both filters are rendered
+// - topicsOnly: types filter is not rendered
+// - none: no filter is rendered
 const setupOverviewWithPublicationsOverview = async ({
   tenantId,
   homeId,
+  isSagw,
+  filters = 'topicsAndTypes',
 }: {
   tenantId: string;
   homeId: string;
+  isSagw: boolean;
+  filters?: 'topicsAndTypes' | 'topicsOnly' | 'none';
 }): Promise<void> => {
   await deleteSetsPages();
   await deleteOtherCollections();
@@ -2527,6 +2538,23 @@ const setupOverviewWithPublicationsOverview = async ({
     title: 'Overview Page',
   });
 
+  if (filters === 'topicsAndTypes') {
+    await generatePublicationTopicsAndTypes({
+      isSagw,
+      tenant: tenantId,
+    });
+  }
+
+  if (filters === 'topicsOnly') {
+    await payload.create({
+      collection: 'publicationTopics',
+      data: {
+        publicationTopic: simpleRteConfig('Publication Topic'),
+        tenant: tenantId,
+      },
+    });
+  }
+
   await generatePublicationPages({
     amount: 21,
     home: homeId,
@@ -2540,7 +2568,7 @@ const setupOverviewWithPublicationsOverview = async ({
       content: [
         {
           blockType: 'publicationsOverviewBlock',
-          filterTitleAllPublications: simpleRteConfig('Alle Arten'),
+          filterTitleAllPublications: simpleRteConfig('Alle Publikationstypen'),
           filterTitleAllTopics: simpleRteConfig('Alle Themen'),
           title: simpleRteConfig('Publications'),
 
@@ -3667,6 +3695,7 @@ test.describe('overview page with publications overview', () => {
 
     await setupOverviewWithPublicationsOverview({
       homeId: home,
+      isSagw: true,
       tenantId: tenant || '',
     });
 
@@ -3696,6 +3725,7 @@ test.describe('overview page with publications overview', () => {
 
     await setupOverviewWithPublicationsOverview({
       homeId: home,
+      isSagw: false,
       tenantId: tenant.id,
     });
 
@@ -3707,6 +3737,82 @@ test.describe('overview page with publications overview', () => {
         fullPage: true,
       });
 
+  });
+
+  test('one filter hidden', async ({
+    page,
+  }) => {
+    await regenerateAllGenericData();
+
+    const time = (new Date())
+      .getTime();
+
+    const tenant = await getTenantId({
+      isSagw: true,
+      time,
+    });
+
+    const home = await getHomeId({
+      isSagw: true,
+      tenant,
+    });
+
+    await setupOverviewWithPublicationsOverview({
+      filters: 'topicsOnly',
+      homeId: home,
+      isSagw: true,
+      tenantId: tenant || '',
+    });
+
+    await page.goto('http://localhost:3000/de/overview-page');
+    await page.waitForLoadState('networkidle');
+
+    // guard the baseline: only the topics filter may be rendered
+    await expect(page.getByTestId('filter'))
+      .toHaveCount(1);
+
+    await expect(page)
+      .toHaveScreenshot({
+        fullPage: true,
+      });
+  });
+
+  test('both filters hidden', async ({
+    page,
+  }) => {
+    await regenerateAllGenericData();
+
+    const time = (new Date())
+      .getTime();
+
+    const tenant = await getTenantId({
+      isSagw: true,
+      time,
+    });
+
+    const home = await getHomeId({
+      isSagw: true,
+      tenant,
+    });
+
+    await setupOverviewWithPublicationsOverview({
+      filters: 'none',
+      homeId: home,
+      isSagw: true,
+      tenantId: tenant || '',
+    });
+
+    await page.goto('http://localhost:3000/de/overview-page');
+    await page.waitForLoadState('networkidle');
+
+    // guard the baseline: no filter may be rendered
+    await expect(page.getByTestId('filter'))
+      .toHaveCount(0);
+
+    await expect(page)
+      .toHaveScreenshot({
+        fullPage: true,
+      });
   });
 });
 
