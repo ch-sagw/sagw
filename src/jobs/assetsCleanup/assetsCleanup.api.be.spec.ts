@@ -64,8 +64,12 @@ import type { InterfaceAssetsCleanupReport } from '@/jobs/assetsCleanup/types';
 
 const dayMs = 24 * 60 * 60 * 1000;
 
+// age (in days) of assets which must be outside of the safety window
+const oldAssetAgeDays = assetsCleanupDefaults.minAgeDaysNonProd + 2;
+
 // the run is executed directly in the test process: no ENV means «local»,
-// so a requested delete mode is effective and the safety window is 1 day.
+// so a requested delete mode is effective and the safety window is the
+// non-prod default (assetsCleanupDefaults.minAgeDaysNonProd).
 const runDelete = async (options?: {
   maxDeletePercent?: number;
   tenantIds?: string[];
@@ -693,15 +697,15 @@ test.describe('assets cleanup job', () => {
     ];
 
     for await (const id of oldImages) {
-      await backdateAsset('images', id, 3);
+      await backdateAsset('images', id, oldAssetAgeDays);
     }
 
     for await (const id of oldVideos) {
-      await backdateAsset('videos', id, 3);
+      await backdateAsset('videos', id, oldAssetAgeDays);
     }
 
     for await (const id of oldDocuments) {
-      await backdateAsset('documents', id, 3);
+      await backdateAsset('documents', id, oldAssetAgeDays);
     }
 
     // ----------------------------------------------------------------
@@ -809,7 +813,7 @@ test.describe('assets cleanup job', () => {
     });
     const imageUnusedOld = await generateImage(tenant);
 
-    await backdateAsset('images', imageUnusedOld, 3);
+    await backdateAsset('images', imageUnusedOld, oldAssetAgeDays);
 
     const report = await runAssetsCleanup({
       options: {
@@ -850,7 +854,7 @@ test.describe('assets cleanup job', () => {
     const images = await generateImages(fuseTenant.id, 10);
 
     for await (const id of images) {
-      await backdateAsset('images', id, 3);
+      await backdateAsset('images', id, oldAssetAgeDays);
     }
 
     // default: 10 of 10 assets (100%) exceed 25%
@@ -944,7 +948,7 @@ test.describe('assets cleanup job', () => {
     });
     const imageUnusedOld = await generateImage(tenant);
 
-    await backdateAsset('images', imageUnusedOld, 3);
+    await backdateAsset('images', imageUnusedOld, oldAssetAgeDays);
 
     // get a real candidate (report mode, nothing deleted yet)
     const report = await runAssetsCleanup({
@@ -1050,8 +1054,8 @@ test.describe('assets cleanup job', () => {
     const pathInFolder = await moveAssetToFolder('images', imageInFolder);
     const pathLeftover = await moveAssetToFolder('images', imageLeftover);
 
-    await backdateAsset('images', imageInFolder, 3);
-    await backdateAsset('images', imageLeftover, 3);
+    await backdateAsset('images', imageInFolder, oldAssetAgeDays);
+    await backdateAsset('images', imageLeftover, oldAssetAgeDays);
 
     expect(await blobExists(pathInFolder))
       .toBe(true);
@@ -1273,7 +1277,7 @@ test.describe('assets cleanup job', () => {
     process.env.ENV = 'test';
 
     expect(resolveAssetsCleanupConfig(null).minAgeDays)
-      .toBe(1);
+      .toBe(assetsCleanupDefaults.minAgeDaysNonProd);
 
     // slack: every env except playwright, only with a webhook,
     // never with notify=false

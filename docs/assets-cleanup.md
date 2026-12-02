@@ -12,7 +12,7 @@ The job is built around one rule: **an asset that is still in use is never delet
 ## What happens?
 
 - **Production:** on the 1st of every month (03:00 UTC) the job runs and deletes assets which have been unused for **at least 3 weeks**.
-- **Test environment:** every night (02:00 UTC), assets unused for **at least 1 day** are deleted.
+- **Test environment:** on the 25th of every month (05:00 UTC), assets unused for **at least 3 weeks** are deleted.
 
 After each run you receive a mail with a detailed report for your tenant: which assets were deleted, which ones were kept and why. On production the mail goes to the admins of each tenant, on the test environment to a single technical address.
 
@@ -27,7 +27,7 @@ An asset is considered in use (and is therefore kept) if it is referenced anywhe
 - **URLs pasted as text:** if the URL of an asset was copied and pasted into a text (link, rich text, external link, redirect, ...), the asset is kept
 - documents which are currently being edited (locked) by someone
 
-Additionally, the job never deletes assets that were uploaded or changed recently (3 weeks on production, 1 day on test). This gives editors time to upload something first and place it on a page later.
+Additionally, the job never deletes assets that were uploaded or changed recently (within the last 3 weeks, on production and on test). This gives editors time to upload something first and place it on a page later.
 
 ## What does the job delete?
 
@@ -91,12 +91,12 @@ If something went wrong, the Slack message makes it obvious:
 
 | | prod | test | local (`npm run dev`) | playwright |
 |-|-|-|-|-|
-| Safety window | 21 days (can only be extended) | 1 day | 1 day | 1 day |
+| Safety window | 21 days (can only be extended) | 21 days | 21 days | 21 days |
 | Delete mode | only with `ASSETS_CLEANUP_MODE=delete` | only with `ASSETS_CLEANUP_MODE=delete` | task input `mode: 'delete'` or env var | task input `mode: 'delete'` |
 | Fuse limits | env vars set the limits, task input can only tighten | env vars set the limits, task input can only tighten | free | free |
 | Mail | tenant admins (fallback super admins, fallback `vorhall23@gmail.com`) | one combined mail to `vorhall23@gmail.com` | one combined mail to `vorhall23@gmail.com` | off (unless `notify: true`) |
 | Slack | `[PROD]` | `[TEST]` | `[LOCAL]` (if webhook set) | off |
-| Trigger | Vercel Cron `0 3 1 * *` | GitHub Action `assets-cleanup-test.yml` `0 2 * * *` | `npm run assets:cleanup` | spec |
+| Trigger | Vercel Cron `0 3 1 * *` | GitHub Action `assets-cleanup-test.yml` `0 5 25 * *` | `npm run assets:cleanup` | spec |
 
 Environment is detected from `process.env.ENV` (`prod`, `test`, `local`, `playwright`). Without `ENV` in a non-production build it is treated as `local`; in a production build as `unknown`. An `unknown` environment **never deletes** – not even with `ASSETS_CLEANUP_MODE=delete` – it only reports (prod safety window, mail to the fallback address) so the misconfiguration gets noticed. This rule is enforced twice: in `resolveMode()` (`config.ts`) and again in the final gate `isDeleteModeConfirmed()` (`deleteAsset.ts`).
 
@@ -109,7 +109,7 @@ Environment is detected from `process.env.ENV` (`prod`, `test`, `local`, `playwr
 | `ASSETS_CLEANUP_MAX_DELETE_ABSOLUTE` | Vercel (prod, test), optional | Overrides the per-tenant absolute fuse (default 50). Only used for exceptional runs, see below. Invalid or non-positive values are ignored. |
 | `CRON_SECRET` | Vercel (prod, test) + GitHub secret | Must be set by you (long random value). Vercel Cron sends the configured value as bearer token to `/api/cron/assets-cleanup`; without it every request is rejected (401). The GitHub Action needs the test value as repository secret. |
 | `SLACK_WEBHOOK_URL_ASSETS_DELETE` | Vercel (prod, test), optionally local | Slack incoming webhook, set per environment: prod posts to its own channel, test and local share a second channel (set in `.env.prod`, `.env.test`, `.env.local` – not in `.env.base`). If set locally, `npm run assets:cleanup` posts `[LOCAL]` messages (`--no-notify` suppresses them). |
-| `TEST_ENV_URL` | GitHub repository secret | Base URL of the test environment, used by the nightly workflow. |
+| `TEST_ENV_URL` | GitHub repository secret | Base URL of the test environment, used by the monthly workflow. |
 | `BLOB_READ_WRITE_TOKEN` | Vercel / local | Needed by the storage plugin to delete blobs and by the job to verify the deletion. Without it, deletions are reported as `blobNotVerified`. |
 | `NEXT_PUBLIC_SERVER_URL` | all | Used for admin links in the reports. |
 

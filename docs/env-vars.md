@@ -16,7 +16,7 @@ For convenience, env-vars are split between base and local/test/prod.
 |`ASSETS_CLEANUP_MAX_DELETE_PERCENT`|Optional override of the assets cleanup per-tenant percent fuse (default 25). Only for exceptional runs (e.g. initial cleanup), remove afterwards. See `docs/assets-cleanup.md`.|Custom|Vercel|
 |`ASSETS_CLEANUP_MAX_DELETE_ABSOLUTE`|Optional override of the assets cleanup per-tenant absolute fuse (default 50). Only for exceptional runs (e.g. initial cleanup), remove afterwards. See `docs/assets-cleanup.md`.|Custom|Vercel|
 |`SLACK_WEBHOOK_URL_ASSETS_DELETE`|Slack incoming webhook for the assets cleanup notifications, set per environment: prod uses its own channel, test and local share a second channel. Messages are prefixed with the environment (`[PROD]`, `[TEST]`, `[LOCAL]`). Never used by the automated tests.|Slack|Vercel (prod & test, different values) & Local Dev (optional)|
-|`TEST_ENV_URL`|Base URL of the test environment (no trailing slash). Used by the `assets-cleanup-test` workflow to trigger the nightly assets cleanup.|Custom|Github (as repository variable)|
+|`TEST_ENV_URL`|Base URL of the test environment (no trailing slash). Used by the `assets-cleanup-test` workflow to trigger the monthly assets cleanup.|Custom|Github (as repository variable)|
 |`NEXT_PUBLIC_SENTRY_DSN`|DSN for Sentry.|Sentry|Vercel & Local Dev|
 |`SENTRY_PROJECT`|Sentry project name.|Sentry|Vercel & Local Dev|
 |`SENTRY_ORG`|Sentry organisation name.|Sentry|Vercel & Local Dev|
