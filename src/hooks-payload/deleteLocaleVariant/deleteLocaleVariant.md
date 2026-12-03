@@ -47,8 +47,8 @@ are not checked or modified.
 The action is available on all page collections of the sets
 (`src/collections/Pages/Sets`). It is **not** available on the singletons
 (`homePage`, `errorPage`, `dataPrivacyPage`, `impressumPage`): their slug is
-not stored in the document but generated from the i18n messages in an
-`afterRead` hook, so removing the content would not make the page unreachable
+not stored in the document but generated from the i18n messages in a
+`beforeRead` hook, so removing the content would not make the page unreachable
 — it would simply render the German fallback under the same URL.
 
 The eligible slugs are defined in
