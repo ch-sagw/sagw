@@ -70,10 +70,10 @@
     "puppeteer-core": "^25.19.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "^6.40.0",
+    "resend": "^6.41.0",
     "sanitize-html": "^2.18.2",
     "server-only": "^0.0.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "slugify": "^1.6.9",
     "validator": "^13.15.35",
     "zod": "^4.6.7"
