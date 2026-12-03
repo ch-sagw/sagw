@@ -15,6 +15,10 @@ updates:
     # eslint-plugin-react (via eslint-config-next) does not support ESLint 10 yet.
     - dependency-name: "eslint"
       update-types: ["version-update:semver-major"]
+    # @sentry/nextjs >= 11.13 reworks tunnelRoute. Combined with withBotId, this breaks
+    # the Vercel build. Remove once next.config.mjs is migrated off tunnelRoute.
+    - dependency-name: "@sentry/nextjs"
+      versions: [">=11.13.0"]
   groups:
     production-dependencies:
       dependency-type: "production"
