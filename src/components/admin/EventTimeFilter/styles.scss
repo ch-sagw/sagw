@@ -1,0 +1,39 @@
+.event-time-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--base) / 4);
+  margin-bottom: var(--base);
+
+  &__label {
+    margin-right: calc(var(--base) / 4);
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+  }
+
+  &__button {
+    padding: 0.2rem 0.8rem;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: var(--border-radius-s);
+    background-color: var(--theme-elevation-0);
+    color: var(--theme-text);
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--theme-elevation-100);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-success-500);
+      outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--theme-elevation-800);
+      background-color: var(--theme-elevation-800);
+      color: var(--theme-elevation-0);
+    }
+  }
+}
