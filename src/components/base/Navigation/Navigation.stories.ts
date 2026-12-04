@@ -2,7 +2,9 @@ import type {
   Meta,
   StoryObj,
 } from '@storybook/nextjs-vite';
-import { Navigation } from '@/components/base/Navigation/Navigation';
+import {
+  InterfaceNavigationSection, Navigation,
+} from '@/components/base/Navigation/Navigation';
 import {
   InterfaceNavigationItemChild, InterfaceNavigationItemPropTypes,
 } from '../NavigationItem/NavigationItem';
@@ -126,10 +128,13 @@ const headerSections: InterfaceNavigationItemPropTypes[] = [
   },
 ];
 
-const footerSections: InterfaceNavigationItemPropTypes[] = [
+const footerSections: InterfaceNavigationSection[] = [
+
+  // home link: only shown on small viewports
   {
     colorMode: 'dark',
     footer: true,
+    hideOnLargeViewport: true,
     link: 'foo',
     text: 'Home',
   },
@@ -166,16 +171,13 @@ const footerSections: InterfaceNavigationItemPropTypes[] = [
     setExpanded: undefined,
     text: 'Aktivitäten',
   },
+
+  // level 1 without sub-navigation: rendered as link
   {
     colorMode: 'dark',
-    expandableId: '4',
     footer: true,
-    items,
-    onExpand: (): void => {
-      console.log('some expand handler');
-    },
-    setExpanded: undefined,
-    text: 'Über Uns',
+    link: 'foo',
+    text: 'Kontakt',
   },
 ];
 
