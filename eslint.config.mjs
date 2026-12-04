@@ -24,6 +24,7 @@ const eslintConfig = [
       '!src/app/(payload)/**/*/',
       '!src/app/(payload)/cron-jobs/cron-blob-backup/*',
       'storybook-static',
+      'src/migrations/index.ts',
     ],
   },
   ...nextCoreWebVitals,
