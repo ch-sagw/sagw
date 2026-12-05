@@ -26,6 +26,7 @@ const contentBlocks: BlockSlug[] = [
   'textBlock',
   'ctaLinkBlock',
   'downloadsBlock',
+  'imageBlock',
   'formBlock',
   'notificationBlock',
 ];
