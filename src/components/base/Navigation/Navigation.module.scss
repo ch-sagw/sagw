@@ -30,6 +30,12 @@
   }
 }
 
+.hideOnLarge {
+  @include mq($from: large) {
+    display: none;
+  }
+}
+
 .nav.footer .list {
   align-items: baseline;
 

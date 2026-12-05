@@ -149,9 +149,115 @@ const defaultArgs: InterfaceFooterComponentPropTypes = {
   tenantId: '1',
 };
 
+type NavItem = InterfaceFooterComponentPropTypes['navigation']['navItems'][number];
+
+// level 1 entry without sub-navigation
+const level1Link = ({
+  id,
+  text,
+}: {
+  id: string;
+  text: string;
+}): NavItem => ({
+  description: simpleRteConfig(''),
+  id,
+  navItemLink: {
+    documentId: '1234',
+    slug: 'some-slug',
+  },
+  navItemText: simpleRteConfig(text),
+});
+
+const [
+  navItemHome,
+  ,
+  navItemNetzwerk,
+] = defaultNavItems;
+
 export const FooterSagw: StrictStory = {
   args: {
     ...defaultArgs,
+  },
+};
+
+// Level 1 entries without sub-navigation are rendered as links. The home
+// link is an exception: it is only shown on small viewports.
+export const FooterLevel1WithoutSubnav: StrictStory = {
+  args: {
+    ...defaultArgs,
+    navigation: {
+      navItems: [
+        ...defaultNavItems.slice(0, -1),
+        level1Link({
+          id: '68d9683b1eed56c026882f44',
+          text: 'Kontakt',
+        }),
+      ],
+    },
+  },
+};
+
+// No level 1 entry has a sub-navigation: the navigation is not rendered
+// in the footer.
+export const FooterLevel1Only: StrictStory = {
+  args: {
+    ...defaultArgs,
+    navigation: {
+      navItems: [
+        navItemHome,
+        level1Link({
+          id: '68d9683b1eed56c026882f45',
+          text: 'Förderung',
+        }),
+        level1Link({
+          id: '68d9683b1eed56c026882f46',
+          text: 'Netzwerk',
+        }),
+        level1Link({
+          id: '68d9683b1eed56c026882f47',
+          text: 'Aktivitäten',
+        }),
+        level1Link({
+          id: '68d9683b1eed56c026882f48',
+          text: 'Über Uns',
+        }),
+      ],
+    },
+  },
+};
+
+// A single level 1 entry has a sub-navigation (with 1 item): all level 1
+// entries are rendered in the footer.
+export const FooterLevel1WithOneSubnavItem: StrictStory = {
+  args: {
+    ...defaultArgs,
+    navigation: {
+      navItems: [
+        navItemHome,
+        level1Link({
+          id: '68d9683b1eed56c026882f45',
+          text: 'Förderung',
+        }),
+
+        // Netzwerk: 1 sub-navigation item
+        navItemNetzwerk,
+        level1Link({
+          id: '68d9683b1eed56c026882f47',
+          text: 'Aktivitäten',
+        }),
+        level1Link({
+          id: '68d9683b1eed56c026882f48',
+          text: 'Über Uns',
+        }),
+      ],
+    },
+  },
+};
+
+export const FooterNavigationHidden: StrictStory = {
+  args: {
+    ...defaultArgs,
+    hideNavigation: true,
   },
 };
 

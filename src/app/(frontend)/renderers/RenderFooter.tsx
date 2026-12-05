@@ -158,6 +158,7 @@ export const RenderFooter = async ({
     dataPrivacyPageId: footerDataPrivacyPage.docs[0].id,
     fg,
     hasMail: Boolean(rte1ToPlaintext(footerContactMail)),
+    hideNavigation: footerData.docs[0].hideNavigation === true,
     homeLink: `${origin}/${locale}`,
     impressumPageId: footerImpressumPage.docs[0].id,
     legal: footerLegalData,

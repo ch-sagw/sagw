@@ -224,7 +224,13 @@ test.describe('Internal Link Chooser', () => {
 
     await linkTargetInput.click();
 
-    const link1 = await page.getByText('Home Page');
+    // the seeded nav item links to the home page: "Home Page" is rendered
+    // as the selected value and as an option. we are interested in the
+    // option.
+    const link1 = await page.getByRole('option', {
+      exact: true,
+      name: 'Home Page',
+    });
     const link2 = await page.getByText('overview 1');
     const link3 = await page.getByText('detail 1');
     const link4 = await page.getByText('magazine 1');

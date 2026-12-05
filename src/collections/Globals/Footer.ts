@@ -12,6 +12,7 @@ import {
   hookInvalidateTenantCache, hookInvalidateTenantCacheOnDelete,
 } from '@/hooks-payload/invalidateTenantCache';
 import { lockDocuments } from '@/field-templates/lockDocuments';
+import { fieldAccessNonLocalizableField } from '@/access/fields/localizedFields';
 
 const fieldsSocialLink: Field[] = [
   {
@@ -162,6 +163,21 @@ export const Footer: CollectionConfig = {
           ],
           interfaceName: 'InterfaceFooterSocialLinks',
           name: 'socialLinks',
+        },
+        {
+          fields: [
+            {
+              access: fieldAccessNonLocalizableField,
+              admin: {
+                description: 'If enabled, the navigation is not shown in the footer. Note: the footer navigation is only shown if at least one main navigation item in the header has sub-navigation items.',
+              },
+              defaultValue: false,
+              label: 'Hide footer navigation',
+              name: 'hideNavigation',
+              type: 'checkbox',
+            },
+          ],
+          label: 'Navigation',
         },
       ],
       type: 'tabs',
