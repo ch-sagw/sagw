@@ -1,5 +1,62 @@
 # Changelog
 
+## [1.13.1](https://github.com/ch-sagw/sagw/compare/v1.13.0...v1.13.1) (2026-12-05)
+
+
+### Chore
+
+* add fixture images ([df9e9e8](https://github.com/ch-sagw/sagw/commit/df9e9e8a5407b2b7683c417190060e665d05f5e1))
+
+
+### Test
+
+* fix tests by readding missing image in local blob-store ([cd081a7](https://github.com/ch-sagw/sagw/commit/cd081a7d7d70c074b14d56812fe3d55b442a4d6d))
+* updates screenshots ([79675bc](https://github.com/ch-sagw/sagw/commit/79675bcabd9037aa94d039b65bb85e34c08c6e01))
+
+## [1.13.0](https://github.com/ch-sagw/sagw/compare/v1.12.0...v1.13.0) (2026-12-03)
+
+
+### Chore
+
+* **deps-dev:** bump the development-dependencies group with 7 updates ([#1396](https://github.com/ch-sagw/sagw/issues/1396)) ([ce173dc](https://github.com/ch-sagw/sagw/commit/ce173dc8d0d0aa73c056377695500dd0ef1333a0))
+* **deps:** bump the production-dependencies group with 2 updates ([#1395](https://github.com/ch-sagw/sagw/issues/1395)) ([c7606f9](https://github.com/ch-sagw/sagw/commit/c7606f95be29f23b4fde8dcf6470cdebc77a885d))
+
+
+### CI
+
+* run assets-clenaup on test once a month ([45c4b6f](https://github.com/ch-sagw/sagw/commit/45c4b6fcb113e9f489f70406dcb6ee40f5ca04b3))
+
+
+### Features
+
+* maintenance/security updates for dependencies ([c3d6849](https://github.com/ch-sagw/sagw/commit/c3d684977f2b39c74eecffb5241f51aa41b7a72c))
+* set minAgeDays for non-prod to 21 days ([45c4b6f](https://github.com/ch-sagw/sagw/commit/45c4b6fcb113e9f489f70406dcb6ee40f5ca04b3))
+
+
+### Bug Fixes
+
+* do not render divider if metanav and langnav are missing, add stories & tests ([b0f7bf8](https://github.com/ch-sagw/sagw/commit/b0f7bf84909ec97ad11bab7cf5898f5f5e9f118d))
+* generate legal page slugs in beforeRead hook to fix footer links, add tests ([#1397](https://github.com/ch-sagw/sagw/issues/1397)) ([69fae57](https://github.com/ch-sagw/sagw/commit/69fae57ee5c5aaeb1aee37c266896f9a54b29a0b))
+* make sure ul is not rendered if no filter is rendered, add tests and stories ([46ae782](https://github.com/ch-sagw/sagw/commit/46ae782ee494e5225f54829af91f1f018087ee79))
+* render filter only if there are more entries than the default op… ([#1376](https://github.com/ch-sagw/sagw/issues/1376)) ([46ae782](https://github.com/ch-sagw/sagw/commit/46ae782ee494e5225f54829af91f1f018087ee79))
+* render filter only if there are more entries than the default option ([46ae782](https://github.com/ch-sagw/sagw/commit/46ae782ee494e5225f54829af91f1f018087ee79))
+* render language navigation only when there are multiple language… ([#1380](https://github.com/ch-sagw/sagw/issues/1380)) ([b0f7bf8](https://github.com/ch-sagw/sagw/commit/b0f7bf84909ec97ad11bab7cf5898f5f5e9f118d))
+* render language navigation only when there are multiple languages available ([b0f7bf8](https://github.com/ch-sagw/sagw/commit/b0f7bf84909ec97ad11bab7cf5898f5f5e9f118d))
+
+
+### Style
+
+* fixing accordion item text decoration color ([dd0f1a4](https://github.com/ch-sagw/sagw/commit/dd0f1a420756dec96d2eb97d51e080e496343774))
+* fixing accordion item text decoration color ([#1378](https://github.com/ch-sagw/sagw/issues/1378)) ([dd0f1a4](https://github.com/ch-sagw/sagw/commit/dd0f1a420756dec96d2eb97d51e080e496343774))
+* overwrite select color in option for edge ([#1383](https://github.com/ch-sagw/sagw/issues/1383)) ([f381f84](https://github.com/ch-sagw/sagw/commit/f381f8411e351671819efe2aa6cb6313a36d0e04))
+
+
+### Test
+
+* fix a11y scan issues in firefox ([46ae782](https://github.com/ch-sagw/sagw/commit/46ae782ee494e5225f54829af91f1f018087ee79))
+* fixing page-vrt.be publications overview test ([46ae782](https://github.com/ch-sagw/sagw/commit/46ae782ee494e5225f54829af91f1f018087ee79))
+* increase local workers ([46ae782](https://github.com/ch-sagw/sagw/commit/46ae782ee494e5225f54829af91f1f018087ee79))
+
 ## [1.12.0](https://github.com/ch-sagw/sagw/compare/v1.11.0...v1.12.0) (2026-11-20)
 
 
