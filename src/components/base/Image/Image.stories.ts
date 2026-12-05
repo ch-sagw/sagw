@@ -4,6 +4,7 @@ import type {
 } from '@storybook/nextjs-vite';
 import { Image } from '@/components/base/Image/Image';
 import { defaultDecoratorNoPadding } from '@/storybook-helpers';
+import { storybookFixturesUrl } from '@/components/blocks/helpers/imagesData';
 
 type ImageProps = React.ComponentProps<typeof Image>;
 
@@ -21,7 +22,7 @@ const defaultArgs: ImageProps = {
   performanceMark: '',
   // The url value coming from Payload will not contain the hostname.
   // It is added here for Storybook only.
-  url: 'https://sagw-localhost.gumlet.io/20071445109_e1a2b79633_6k.jpg',
+  url: `${storybookFixturesUrl}/20071445109_e1a2b79633_6k.jpg`,
   variant: 'content',
   width: 800,
 };
@@ -69,7 +70,7 @@ export const NetworkTeaser: StrictStory = {
   args: {
     ...defaultArgs,
     height: 96,
-    url: 'https://sagw-localhost.gumlet.io/sslas-network-teaser.svg',
+    url: `${storybookFixturesUrl}/sslas-network-teaser.svg`,
     variant: 'networkTeaser',
     width: 400,
   },
