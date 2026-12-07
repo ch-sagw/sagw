@@ -22,12 +22,12 @@ import {
 } from 'payload';
 import { linkableSlugs } from '@/collections/Pages/pages';
 import { LexicalRichTextAdapterProvider } from 'node_modules/@payloadcms/richtext-lexical/dist/types';
-import { sanitizeHtmlHelper } from '@/components/admin/rte/features/NonBreakingSpace/NonBreakingSpace.shared';
+import { sanitizeRteText } from '@/components/admin/rte/features/NonBreakingSpace/NonBreakingSpace.shared';
 
 // sanitize
 const sanitizeNode = (node: any): void => {
   if (node.text && typeof node.text === 'string') {
-    node.text = sanitizeHtmlHelper(node.text);
+    node.text = sanitizeRteText(node.text);
   }
 
   if (node.children && Array.isArray(node.children)) {
