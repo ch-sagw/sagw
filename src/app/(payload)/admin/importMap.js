@@ -25,6 +25,8 @@ import { SlugField as SlugField_3817bf644402e67bfe6577f60ef982de } from '@payloa
 import { default as default_e098b89aab2f23b218008c67b9ad7ff0 } from '@/components/admin/BreadcrumbField/BreadcrumbField'
 import { default as default_ad0bb192da2ed6bfe52f6e5433c36f02 } from '@/components/admin/DeleteLocaleMenuItem'
 import { AssignTenantFieldTrigger as AssignTenantFieldTrigger_1d0591e3cf4f332c83a86da13a0de59a } from '@payloadcms/plugin-multi-tenant/client'
+import { default as default_6cd5e0772baae089d806296daabcd0a7 } from '@/components/admin/EventTimeStatusCell'
+import { default as default_929af7df957be97adb3d1a47cf789581 } from '@/components/admin/EventTimeFilter'
 import { default as default_ae6a5e27f241c19982999164b548dcfc } from '@/components/admin/ThemeSelector/ThemeSelector'
 import { default as default_3b17aecccec0d2a4f3fb751c5d8d694a } from '@/components/admin/ZenodoDocumentChooser/ZenodoDocumentChooser'
 import { WatchTenantCollection as WatchTenantCollection_1d0591e3cf4f332c83a86da13a0de59a } from '@payloadcms/plugin-multi-tenant/client'
@@ -68,6 +70,8 @@ export const importMap = {
   "@/components/admin/BreadcrumbField/BreadcrumbField#default": default_e098b89aab2f23b218008c67b9ad7ff0,
   "@/components/admin/DeleteLocaleMenuItem#default": default_ad0bb192da2ed6bfe52f6e5433c36f02,
   "@payloadcms/plugin-multi-tenant/client#AssignTenantFieldTrigger": AssignTenantFieldTrigger_1d0591e3cf4f332c83a86da13a0de59a,
+  "@/components/admin/EventTimeStatusCell#default": default_6cd5e0772baae089d806296daabcd0a7,
+  "@/components/admin/EventTimeFilter#default": default_929af7df957be97adb3d1a47cf789581,
   "@/components/admin/ThemeSelector/ThemeSelector#default": default_ae6a5e27f241c19982999164b548dcfc,
   "@/components/admin/ZenodoDocumentChooser/ZenodoDocumentChooser#default": default_3b17aecccec0d2a4f3fb751c5d8d694a,
   "@payloadcms/plugin-multi-tenant/client#WatchTenantCollection": WatchTenantCollection_1d0591e3cf4f332c83a86da13a0de59a,

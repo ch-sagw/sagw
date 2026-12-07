@@ -85,17 +85,21 @@ const fieldsForNoDetailPage: Field[] = [
 ];
 
 const pageCollectionSlug = 'eventDetailPage';
+const eventTimeStatusFieldName = 'eventTimeStatus';
 
 export const EventDetailPage: CollectionConfig = {
   access: pageAccess,
   admin: {
     components: {
+      // quick filters: all / upcoming / past
+      beforeListTable: ['@/components/admin/EventTimeFilter'],
       edit: pagePreviewEditComponents,
     },
     defaultColumns: [
       'adminTitle',
       'slug',
       'eventDetails.date',
+      eventTimeStatusFieldName,
       'updatedAt',
       '_status',
     ],
@@ -113,6 +117,26 @@ export const EventDetailPage: CollectionConfig = {
   },
   fields: [
     ...genericPageFields(),
+
+    // List view column only: shows if the event is past or upcoming. It is
+    // calculated from the event dates when the list is rendered and holds
+    // no data. There is no Field component, so nothing shows in the edit
+    // view.
+    {
+      admin: {
+        components: {
+          Cell: '@/components/admin/EventTimeStatusCell',
+        },
+        disableBulkEdit: true,
+      },
+      label: {
+        de: 'Vergangen / kommend',
+        en: 'Past / upcoming',
+        fr: 'Passé / à venir',
+      },
+      name: eventTimeStatusFieldName,
+      type: 'ui',
+    },
     {
       tabs: [
 

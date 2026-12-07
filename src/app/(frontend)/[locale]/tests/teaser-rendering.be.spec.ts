@@ -648,6 +648,106 @@ test.describe('Teaser rendering general (sagw)', () => {
       .toHaveText(`event 3 ${time}`);
   });
 
+  test('keeps multi-day events until their last day is over', async ({
+    page,
+  }) => {
+    await deleteSetsPages();
+    await deleteOtherCollections();
+
+    const payload = await getPayloadCached();
+    const time = (new Date())
+      .getTime();
+    const tenant = await getTenantId({
+      isSagw: true,
+      time,
+    });
+
+    const home = await getHomeId({
+      isSagw: true,
+      tenant,
+    });
+
+    // started in the past, but the last day is still to come
+    await generateEventDetailPage({
+      date: '2025-01-01T12:00:00.000Z',
+      dateEnd: '2040-08-10T12:00:00.000Z',
+      parentPage: {
+        documentId: home,
+        slug: 'homePage',
+      },
+      tenant,
+      title: `running multi-day event ${time}`,
+    });
+
+    // multi-day event which is over
+    await generateEventDetailPage({
+      date: '2025-01-01T12:00:00.000Z',
+      dateEnd: '2025-01-03T12:00:00.000Z',
+      parentPage: {
+        documentId: home,
+        slug: 'homePage',
+      },
+      tenant,
+      title: `ended multi-day event ${time}`,
+    });
+
+    await generateEventDetailPage({
+      date: '2040-08-01T12:00:00.000Z',
+      parentPage: {
+        documentId: home,
+        slug: 'homePage',
+      },
+      tenant,
+      title: `upcoming event ${time}`,
+    });
+
+    await payload.create({
+      collection: 'overviewPage',
+      data: {
+        /* eslint-disable @typescript-eslint/naming-convention */
+        _status: 'published',
+        /* eslint-enable @typescript-eslint/naming-convention */
+        content: [
+          {
+            blockType: 'eventsTeasersBlock',
+            title: simpleRteConfig('Events'),
+          },
+        ],
+        hero: {
+          colorMode: 'light',
+          title: simpleRteConfig(`Project ${time}`),
+        },
+        ...seoData,
+        navigationTitle: 'Project',
+        parentPage: {
+          documentId: home,
+          slug: 'homePage',
+        },
+        slug: `overview-${time}`,
+        tenant,
+      },
+      draft: false,
+      locale: 'de',
+    });
+
+    await page.goto(`http://localhost:3000/de/overview-${time}`);
+    await page.waitForLoadState('networkidle');
+
+    const eventsList = await page.locator(':text("Events") + [data-testid="teaser-linklist"]');
+    const events = eventsList.getByRole('listitem');
+
+    // events are sorted by their start date
+    await expect(events)
+      .toHaveCount(2);
+
+    await expect(events.nth(0)
+      .getByTestId('eventListItemTitle'))
+      .toHaveText(`running multi-day event ${time}`);
+    await expect(events.nth(1)
+      .getByTestId('eventListItemTitle'))
+      .toHaveText(`upcoming event ${time}`);
+  });
+
   test('correctly shows 3 latest news teasers', async ({
     page,
   }) => {
