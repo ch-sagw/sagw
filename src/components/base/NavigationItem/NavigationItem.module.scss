@@ -183,4 +183,16 @@
     font-weight: var(--font-weight-bold);
     color: var(--text-primary-inverted);
   }
+
+  // Level 1 entry without sub-navigation on large viewports: the link
+  // takes the place of the column title
+  .footerColumnTitleLink {
+    padding: 0;
+    font-weight: var(--font-weight-bold);
+
+    // Compensate the inner padding of the link text, so that the link
+    // has the same height as the non-linked column titles and all
+    // titles stay aligned.
+    margin-block: px-to-rem(var(--button-padding-block-inner-text), true);
+  }
 }
