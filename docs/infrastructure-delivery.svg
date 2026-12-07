@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>SAGW platform: delivery pipeline and environments</title>
+  <desc>How a change travels from local development through pull request checks and the merge to main to a production release, and which Vercel environment each step deploys to.</desc>
+
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- ================================================================ -->
+  <!-- Header -->
+  <!-- ================================================================ -->
+  <text x="50" y="66" font-size="38" font-weight="700" fill="#111827">SAGW platform: delivery pipeline and environments</text>
+  <text x="50" y="100" font-size="19" fill="#6B7280">From local development to production with GitHub Actions, release-please and Vercel</text>
+
+  <!-- ================================================================ -->
+  <!-- Stage cards -->
+  <!-- ================================================================ -->
+  <rect x="50" y="140" width="560" height="660" rx="18" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="680" y="140" width="560" height="660" rx="18" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="1310" y="140" width="560" height="660" rx="18" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+
+  <circle cx="86" cy="174" r="15" fill="#111827"/>
+  <text x="86" y="180" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="112" y="182" font-size="22" font-weight="700" fill="#111827">Pull request</text>
+  <text x="590" y="181" font-size="13" fill="#6B7280" text-anchor="end">workflow: Branch Deployment</text>
+
+  <circle cx="716" cy="174" r="15" fill="#111827"/>
+  <text x="716" y="180" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="742" y="182" font-size="22" font-weight="700" fill="#111827">Merge to main</text>
+  <text x="1220" y="181" font-size="13" fill="#6B7280" text-anchor="end">three workflows start in parallel</text>
+
+  <circle cx="1346" cy="174" r="15" fill="#111827"/>
+  <text x="1346" y="180" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="1372" y="182" font-size="22" font-weight="700" fill="#111827">Release</text>
+  <text x="1850" y="181" font-size="13" fill="#6B7280" text-anchor="end">workflow: Production Deployment</text>
+
+  <!-- ================================================================ -->
+  <!-- Stage 1: pull request -->
+  <!-- ================================================================ -->
+  <rect x="70" y="205" width="520" height="62" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="88" y="231" font-size="16" font-weight="700" fill="#111827">Local development</text>
+  <text x="88" y="252" font-size="13" fill="#6B7280">Next.js dev server, MongoDB in Docker, linting on every commit</text>
+
+  <rect x="70" y="297" width="520" height="62" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="88" y="323" font-size="16" font-weight="700" fill="#111827">Pull request</text>
+  <text x="88" y="344" font-size="13" fill="#6B7280">from a developer or Dependabot, starts two things in parallel</text>
+
+  <!-- GitHub Actions group -->
+  <rect x="70" y="391" width="330" height="389" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="86" y="416" font-size="13" font-weight="700" fill="#6B7280">GitHub Actions</text>
+
+  <rect x="86" y="428" width="298" height="54" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="100" y="451" font-size="15" font-weight="700" fill="#111827">Lint</text>
+  <text x="100" y="469" font-size="12.5" fill="#374151">ESLint and Stylelint</text>
+
+  <rect x="86" y="518" width="142" height="112" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="98" y="542" font-size="15" font-weight="700" fill="#111827">Frontend tests</text>
+  <text x="98" y="563" font-size="12.5" fill="#374151">Playwright against</text>
+  <text x="98" y="580" font-size="12.5" fill="#374151">Storybook</text>
+  <text x="98" y="609" font-size="12.5" font-weight="700" fill="#111827">8 parallel shards</text>
+
+  <rect x="242" y="518" width="142" height="112" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="254" y="542" font-size="15" font-weight="700" fill="#111827">Backend tests</text>
+  <text x="254" y="563" font-size="12.5" fill="#374151">Playwright against</text>
+  <text x="254" y="580" font-size="12.5" fill="#374151">Payload + MongoDB</text>
+  <text x="254" y="609" font-size="12.5" font-weight="700" fill="#111827">14 parallel shards</text>
+
+  <rect x="86" y="666" width="298" height="96" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="100" y="693" font-size="15" font-weight="700" fill="#111827">Result on the pull request</text>
+  <text x="100" y="715" font-size="12.5" fill="#374151">status checks</text>
+  <text x="100" y="733" font-size="12.5" fill="#374151">merged HTML report on failure</text>
+
+  <!-- Vercel group -->
+  <rect x="420" y="391" width="170" height="389" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="436" y="416" font-size="13" font-weight="700" fill="#6B7280">Vercel</text>
+
+  <rect x="432" y="428" width="146" height="84" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="444" y="453" font-size="14" font-weight="700" fill="#111827">Automatic build</text>
+  <text x="444" y="474" font-size="12.5" fill="#374151">by the Vercel Git</text>
+  <text x="444" y="491" font-size="12.5" fill="#374151">integration</text>
+
+  <rect x="432" y="571" width="146" height="84" rx="8" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="444" y="596" font-size="14" font-weight="700" fill="#111827">Preview URL</text>
+  <text x="444" y="617" font-size="12.5" fill="#374151">as a comment on</text>
+  <text x="444" y="634" font-size="12.5" fill="#374151">the pull request</text>
+
+  <!-- ================================================================ -->
+  <!-- Stage 2: merge to main -->
+  <!-- ================================================================ -->
+  <rect x="700" y="205" width="520" height="62" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="718" y="231" font-size="16" font-weight="700" fill="#111827">Squash and merge into main</text>
+  <text x="718" y="252" font-size="13" fill="#6B7280">one commit per pull request, in conventional commit format</text>
+
+  <!-- three workflow columns -->
+  <rect x="700" y="308" width="164" height="318" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="878" y="308" width="164" height="318" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="1056" y="308" width="164" height="318" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+
+  <g text-anchor="middle">
+    <!-- Test deployment -->
+    <text x="782" y="337" font-size="15" font-weight="700" fill="#111827">Test</text>
+    <text x="782" y="356" font-size="15" font-weight="700" fill="#111827">deployment</text>
+    <rect x="712" y="376" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="782" y="406" font-size="13" fill="#111827" font-family="Menlo, Consolas, monospace">vercel pull</text>
+    <rect x="712" y="450" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="782" y="480" font-size="13" fill="#111827" font-family="Menlo, Consolas, monospace">vercel build</text>
+    <rect x="712" y="524" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="782" y="554" font-size="13" fill="#111827" font-family="Menlo, Consolas, monospace">vercel deploy</text>
+    <text x="782" y="604" font-size="12.5" fill="#6B7280">target: test</text>
+
+    <!-- Storybook deployment -->
+    <text x="960" y="337" font-size="15" font-weight="700" fill="#111827">Storybook</text>
+    <text x="960" y="356" font-size="15" font-weight="700" fill="#111827">deployment</text>
+    <rect x="890" y="376" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="960" y="406" font-size="13" fill="#111827" font-family="Menlo, Consolas, monospace">vercel pull</text>
+    <rect x="890" y="450" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="960" y="480" font-size="13" fill="#111827">build Storybook</text>
+    <rect x="890" y="524" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="960" y="554" font-size="13" fill="#111827" font-family="Menlo, Consolas, monospace">vercel deploy</text>
+    <text x="960" y="604" font-size="12.5" fill="#6B7280">own Vercel project</text>
+
+    <!-- release-please -->
+    <text x="1138" y="337" font-size="15" font-weight="700" fill="#111827">release-please</text>
+    <text x="1138" y="356" font-size="12.5" fill="#6B7280">prepares the release</text>
+    <rect x="1068" y="376" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="1138" y="406" font-size="13" fill="#111827">read new commits</text>
+    <rect x="1068" y="450" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="1138" y="471" font-size="13" fill="#111827">update changelog</text>
+    <text x="1138" y="488" font-size="13" fill="#111827">and version</text>
+    <rect x="1068" y="524" width="140" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="1138" y="545" font-size="13" fill="#111827">open or update the</text>
+    <text x="1138" y="562" font-size="13" fill="#111827">release pull request</text>
+    <text x="1138" y="604" font-size="12.5" fill="#6B7280">waits to be merged</text>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Stage 3: release -->
+  <!-- ================================================================ -->
+  <rect x="1330" y="205" width="520" height="62" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="1348" y="231" font-size="16" font-weight="700" fill="#111827">Merge the release pull request</text>
+  <text x="1348" y="252" font-size="13" fill="#6B7280">the team decides when a release goes out</text>
+
+  <rect x="1330" y="297" width="520" height="62" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="1348" y="323" font-size="16" font-weight="700" fill="#111827">release-please publishes the release</text>
+  <text x="1348" y="344" font-size="13" fill="#6B7280">version tag, GitHub release, changelog, version labels on issues</text>
+
+  <rect x="1330" y="391" width="520" height="389" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="1348" y="416" font-size="13" font-weight="700" fill="#6B7280">GitHub Actions, started by the new tag</text>
+
+  <rect x="1348" y="428" width="484" height="54" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="1364" y="451" font-size="15" font-weight="700" fill="#111827">Lint</text>
+  <text x="1364" y="469" font-size="12.5" fill="#374151">ESLint and Stylelint</text>
+
+  <rect x="1348" y="518" width="235" height="88" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="1364" y="543" font-size="15" font-weight="700" fill="#111827">Frontend tests</text>
+  <text x="1364" y="564" font-size="12.5" fill="#374151">against Storybook</text>
+  <text x="1364" y="588" font-size="12.5" font-weight="700" fill="#111827">8 parallel shards</text>
+
+  <rect x="1597" y="518" width="235" height="88" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="1613" y="543" font-size="15" font-weight="700" fill="#111827">Backend tests</text>
+  <text x="1613" y="564" font-size="12.5" fill="#374151">against Payload + MongoDB</text>
+  <text x="1613" y="588" font-size="12.5" font-weight="700" fill="#111827">14 parallel shards</text>
+
+  <rect x="1348" y="650" width="484" height="110" rx="8" fill="#111827"/>
+  <text x="1366" y="686" font-size="18" font-weight="700" fill="#FFFFFF">Deploy to production</text>
+  <text x="1366" y="711" font-size="13.5" fill="#D1D5DB">only when every test has passed</text>
+  <text x="1366" y="733" font-size="13.5" fill="#D1D5DB" font-family="Menlo, Consolas, monospace">vercel pull, vercel build, vercel deploy</text>
+
+  <!-- ================================================================ -->
+  <!-- Environments -->
+  <!-- ================================================================ -->
+  <text x="50" y="834" font-size="13" font-weight="700" fill="#6B7280">Vercel environments</text>
+
+  <rect x="50" y="850" width="560" height="175" rx="14" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="72" y="887" font-size="20" font-weight="700" fill="#111827">Preview</text>
+  <text x="588" y="886" font-size="13" fill="#6B7280" text-anchor="end">one per pull request</text>
+  <text x="72" y="922" font-size="14" fill="#374151">Database: sagw-db-test, MongoDB at OVH, shared with Test</text>
+  <text x="72" y="948" font-size="14" fill="#374151">Blob store: sagw-blob-test, shared with Test</text>
+
+  <rect x="680" y="850" width="220" height="175" rx="14" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="698" y="887" font-size="20" font-weight="700" fill="#111827">Test</text>
+  <text x="698" y="914" font-size="13" fill="#6B7280">every merge to main</text>
+  <text x="698" y="942" font-size="13" fill="#374151">Database: sagw-db-test</text>
+  <text x="698" y="963" font-size="13" fill="#374151">Blob store: sagw-blob-test</text>
+  <text x="698" y="984" font-size="13" fill="#374151">Assets cleanup: 25th of the</text>
+  <text x="698" y="1002" font-size="13" fill="#374151">month, via GitHub Actions</text>
+
+  <rect x="920" y="850" width="320" height="175" rx="14" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="940" y="887" font-size="20" font-weight="700" fill="#111827">Storybook</text>
+  <text x="940" y="914" font-size="13" fill="#6B7280">every merge to main</text>
+  <text x="940" y="942" font-size="13" fill="#374151">Separate Vercel project</text>
+  <text x="940" y="963" font-size="13" fill="#374151">All components and their states</text>
+
+  <rect x="1310" y="850" width="560" height="175" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="1332" y="887" font-size="20" font-weight="700" fill="#111827">Production</text>
+  <text x="1848" y="886" font-size="13" fill="#6B7280" text-anchor="end">every release</text>
+  <text x="1332" y="922" font-size="14" fill="#374151">Database: sagw-db-prod, MongoDB at OVH</text>
+  <text x="1332" y="948" font-size="14" fill="#374151">Blob store: sagw-blob-prod</text>
+  <text x="1332" y="974" font-size="14" fill="#374151">Assets cleanup: 1st of the month, via Vercel Cron</text>
+
+  <!-- ================================================================ -->
+  <!-- Arrows -->
+  <!-- ================================================================ -->
+  <g stroke="#374151" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- stage 1 -->
+    <line x1="330" y1="267" x2="330" y2="287"/>
+    <line x1="235" y1="359" x2="235" y2="381"/>
+    <line x1="505" y1="359" x2="505" y2="381"/>
+    <path d="M235 482 V497 M157 508 V497 H313 V508"/>
+    <path d="M157 630 V645 H313 V630 M235 645 V656"/>
+    <line x1="505" y1="512" x2="505" y2="561"/>
+    <line x1="505" y1="655" x2="505" y2="840"/>
+    <!-- stage 1 to stage 2 -->
+    <line x1="610" y1="174" x2="670" y2="174"/>
+    <!-- stage 2 -->
+    <path d="M960 267 V285 M782 298 V285 H1138 V298 M960 285 V298"/>
+    <line x1="782" y1="426" x2="782" y2="441"/>
+    <line x1="782" y1="500" x2="782" y2="515"/>
+    <line x1="960" y1="426" x2="960" y2="441"/>
+    <line x1="960" y1="500" x2="960" y2="515"/>
+    <line x1="1138" y1="426" x2="1138" y2="441"/>
+    <line x1="1138" y1="500" x2="1138" y2="515"/>
+    <line x1="782" y1="626" x2="782" y2="840"/>
+    <line x1="960" y1="626" x2="960" y2="840"/>
+    <!-- stage 2 to stage 3 -->
+    <path d="M1220 549 H1275 V236 H1320"/>
+    <!-- stage 3 -->
+    <line x1="1590" y1="267" x2="1590" y2="287"/>
+    <line x1="1590" y1="359" x2="1590" y2="381"/>
+    <path d="M1590 482 V497 M1465 508 V497 H1715 V508"/>
+    <path d="M1465 606 V624 H1715 V606 M1590 624 V640"/>
+    <line x1="1590" y1="760" x2="1590" y2="840"/>
+  </g>
+  <g fill="#374151">
+    <!-- stage 1 -->
+    <polygon points="330,297 324,285 336,285"/>
+    <polygon points="235,391 229,379 241,379"/>
+    <polygon points="505,391 499,379 511,379"/>
+    <polygon points="157,518 151,506 163,506"/>
+    <polygon points="313,518 307,506 319,506"/>
+    <polygon points="235,666 229,654 241,654"/>
+    <polygon points="505,571 499,559 511,559"/>
+    <polygon points="505,850 499,838 511,838"/>
+    <!-- stage 1 to stage 2 -->
+    <polygon points="680,174 668,168 668,180"/>
+    <!-- stage 2 -->
+    <polygon points="782,308 776,296 788,296"/>
+    <polygon points="960,308 954,296 966,296"/>
+    <polygon points="1138,308 1132,296 1144,296"/>
+    <polygon points="782,450 777,440 787,440"/>
+    <polygon points="782,524 777,514 787,514"/>
+    <polygon points="960,450 955,440 965,440"/>
+    <polygon points="960,524 955,514 965,514"/>
+    <polygon points="1138,450 1133,440 1143,440"/>
+    <polygon points="1138,524 1133,514 1143,514"/>
+    <polygon points="782,850 776,838 788,838"/>
+    <polygon points="960,850 954,838 966,838"/>
+    <!-- stage 2 to stage 3 -->
+    <polygon points="1330,236 1318,230 1318,242"/>
+    <!-- stage 3 -->
+    <polygon points="1590,297 1584,285 1596,285"/>
+    <polygon points="1590,391 1584,379 1596,379"/>
+    <polygon points="1465,518 1459,506 1471,506"/>
+    <polygon points="1715,518 1709,506 1721,506"/>
+    <polygon points="1590,650 1584,638 1596,638"/>
+    <polygon points="1590,850 1584,838 1596,838"/>
+  </g>
+</svg>
