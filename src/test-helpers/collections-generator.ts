@@ -2453,10 +2453,22 @@ export const regenerateHeaderData = async (): Promise<void> => {
     title: `detail-${time}`,
   });
 
+  const homePages = await payload.find({
+    collection: 'homePage',
+    depth: 0,
+    limit: 1,
+    where: {
+      tenant: {
+        equals: tenant,
+      },
+    },
+  });
+
   await addPlaywrightHeaderData({
     detail1: detailPage.id,
     detail2: detailPage.id,
     detail3: detailPage.id,
+    home: homePages.docs[0].id,
     payload,
     tenant,
   });

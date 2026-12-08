@@ -39,7 +39,7 @@ export const defaultNavItems: InterfaceHeaderNavigation['navItems'] = [
     id: '68d9683b1eed56c026882f30',
     navItemLink: {
       documentId: '1234',
-      slug: 'some-slug',
+      slug: 'homePage',
     },
     navItemText: simpleRteConfig('Home'),
   },

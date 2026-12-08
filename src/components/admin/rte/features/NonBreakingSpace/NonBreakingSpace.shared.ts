@@ -40,3 +40,14 @@ export const sanitizeHtmlHelper = (htmlText: string): string => {
 
   return sanitizedHtmlText;
 };
+
+// sanitizer for the text of lexical text nodes.
+// lexical text is plain text, but sanitizeHtmlHelper returns html: an `&`
+// comes back as `&amp;`. stored like that, authors see `&amp;` in the rte
+// field after saving, and the frontend (which escapes the text once more
+// when rendering) shows `&amp;` as well. so we turn `&amp;` back into `&`.
+// `&lt;` and `&gt;` are deliberately left as they are: some frontend
+// components render rte plaintext as html (rte1ToPlaintext -> SafeHtml),
+// a raw `<` in the stored text would be unsafe there.
+export const sanitizeRteText = (text: string): string => sanitizeHtmlHelper(text)
+  .replaceAll('&amp;', '&');

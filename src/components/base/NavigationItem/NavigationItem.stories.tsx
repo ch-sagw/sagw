@@ -141,3 +141,17 @@ export const Footer: StrictStory = {
   },
 };
 
+export const FooterWithoutChildren: StrictStory = {
+  args: {
+    colorMode: 'dark',
+    footer: true,
+    link: 'foo',
+    text: 'Kontakt',
+  },
+  globals: {
+    backgrounds: {
+      value: 'dark',
+    },
+  },
+};
+

@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>SAGW platform: the visitor's path</title>
+  <desc>What happens when a visitor opens a page of one of the SAGW websites: the browser asks Vercel, gets the finished page back from the cache, and loads media directly from a few services. The database is only ever queried by the application.</desc>
+
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- ================================================================ -->
+  <!-- Header -->
+  <!-- ================================================================ -->
+  <text x="50" y="66" font-size="38" font-weight="700" fill="#111827">SAGW platform: the visitor's path</text>
+  <text x="50" y="100" font-size="19" fill="#6B7280">The browser only talks to Vercel and to a few services. The finished page comes back from Vercel; the database stays behind the application</text>
+
+  <!-- ================================================================ -->
+  <!-- Containers -->
+  <!-- ================================================================ -->
+
+  <!-- Vercel -->
+  <rect x="430" y="175" width="860" height="635" rx="18" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <polygon points="455,209 467,189 479,209" fill="#111827"/>
+  <text x="489" y="208" font-size="18" font-weight="700" fill="#111827">Vercel</text>
+  <text x="560" y="207" font-size="14" fill="#6B7280">hosting, edge network, file storage</text>
+
+  <!-- OVH -->
+  <rect x="430" y="840" width="860" height="150" rx="18" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="455" y="869" font-size="18" font-weight="700" fill="#111827">OVH</text>
+  <text x="508" y="869" font-size="14" fill="#6B7280">database hosting</text>
+
+  <!-- ================================================================ -->
+  <!-- Visitor -->
+  <!-- ================================================================ -->
+  <rect x="50" y="290" width="200" height="90" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="86" cy="322" r="9" fill="#111827"/>
+  <path d="M69 355 a17 17 0 0 1 34 0 z" fill="#111827"/>
+  <text x="116" y="331" font-size="18" font-weight="700" fill="#111827">Visitor</text>
+  <text x="116" y="354" font-size="14" fill="#6B7280">web browser</text>
+
+  <!-- ================================================================ -->
+  <!-- Vercel: edge -->
+  <!-- ================================================================ -->
+  <rect x="455" y="225" width="190" height="425" rx="12" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="550" y="256" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">Edge</text>
+  <rect x="475" y="274" width="150" height="32" rx="16" fill="#F3F4F6" stroke="#D1D5DB"/>
+  <text x="550" y="295" font-size="13" fill="#111827" text-anchor="middle">Firewall</text>
+  <rect x="475" y="316" width="150" height="32" rx="16" fill="#F3F4F6" stroke="#D1D5DB"/>
+  <text x="550" y="337" font-size="13" fill="#111827" text-anchor="middle">BotID</text>
+  <rect x="475" y="358" width="150" height="32" rx="16" fill="#F3F4F6" stroke="#D1D5DB"/>
+  <text x="550" y="379" font-size="13" fill="#111827" text-anchor="middle">Page cache</text>
+
+  <g font-size="12.5" text-anchor="middle">
+    <text x="550" y="432" font-weight="700" fill="#111827">Page in the cache?</text>
+    <text x="550" y="450" fill="#6B7280">It goes straight back.</text>
+    <text x="550" y="482" font-weight="700" fill="#111827">Not in the cache yet?</text>
+    <text x="550" y="500" fill="#6B7280">The application builds it,</text>
+    <text x="550" y="518" fill="#6B7280">the cache keeps it.</text>
+    <text x="550" y="550" font-weight="700" fill="#111827">Form or download?</text>
+    <text x="550" y="568" fill="#6B7280">Passed on to the</text>
+    <text x="550" y="586" fill="#6B7280">application.</text>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Vercel: Next.js application -->
+  <!-- ================================================================ -->
+  <rect x="685" y="225" width="580" height="425" rx="14" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+  <text x="703" y="256" font-size="17" font-weight="700" fill="#111827">Next.js application</text>
+  <text x="1247" y="256" font-size="14" fill="#6B7280" text-anchor="end">one codebase, one deployment</text>
+
+  <rect x="703" y="278" width="170" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="717" y="305" font-size="16" font-weight="700" fill="#111827">Website</text>
+  <text x="717" y="329" font-size="13" fill="#374151">builds the HTML pages</text>
+  <text x="717" y="348" font-size="13" fill="#374151">30 sites, four languages</text>
+
+  <rect x="890" y="278" width="170" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="904" y="305" font-size="16" font-weight="700" fill="#111827">Downloads</text>
+  <text x="904" y="329" font-size="13" fill="#374151">PDF documents</text>
+  <text x="904" y="348" font-size="13" fill="#374151">magazine article PDFs</text>
+
+  <rect x="1077" y="278" width="170" height="100" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="1091" y="305" font-size="16" font-weight="700" fill="#111827">Forms</text>
+  <text x="1091" y="329" font-size="13" fill="#374151">forms and newsletter</text>
+  <text x="1091" y="348" font-size="13" fill="#374151">checked by BotID</text>
+
+  <!-- Payload core -->
+  <rect x="703" y="440" width="544" height="160" rx="12" fill="#111827"/>
+  <text x="723" y="474" font-size="18" font-weight="700" fill="#FFFFFF">Payload CMS</text>
+  <text x="723" y="497" font-size="13" fill="#9CA3AF">runs inside the application, called directly without an HTTP hop</text>
+
+  <g font-size="13.5" fill="#FFFFFF" text-anchor="middle">
+    <rect x="719" y="524" width="160" height="36" rx="18" fill="#1F2937" stroke="#4B5563"/>
+    <text x="799" y="547">Published content</text>
+    <rect x="895" y="524" width="160" height="36" rx="18" fill="#1F2937" stroke="#4B5563"/>
+    <text x="975" y="547">Localization</text>
+    <rect x="1071" y="524" width="160" height="36" rx="18" fill="#1F2937" stroke="#4B5563"/>
+    <text x="1151" y="547">Multi-tenancy</text>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Vercel: Blob -->
+  <!-- ================================================================ -->
+  <rect x="970" y="680" width="295" height="100" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="990" y="721" font-size="18" font-weight="700" fill="#111827">Vercel Blob</text>
+  <text x="990" y="746" font-size="13" fill="#374151">documents, original images and videos</text>
+
+  <!-- ================================================================ -->
+  <!-- OVH: MongoDB -->
+  <!-- ================================================================ -->
+  <rect x="648" y="878" width="380" height="95" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="668" y="912" font-size="18" font-weight="700" fill="#111827">MongoDB</text>
+  <text x="668" y="935" font-size="14" fill="#374151">content of all 30 organisations</text>
+  <text x="668" y="956" font-size="12.5" fill="#6B7280">queried only by the application, never by a browser</text>
+
+  <!-- ================================================================ -->
+  <!-- Connected services -->
+  <!-- ================================================================ -->
+  <text x="1420" y="292" font-size="13" font-weight="700" fill="#6B7280" letter-spacing="1">CONNECTED SERVICES</text>
+  <g>
+    <rect x="1420" y="309" width="430" height="62" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+    <rect x="1433" y="323" width="6" height="34" rx="3" fill="#EA580C"/>
+    <text x="1452" y="336" font-size="17" font-weight="700" fill="#111827">Resend</text>
+    <text x="1452" y="357" font-size="13.5" fill="#6B7280">form entries are mailed to the organisation, not stored</text>
+    <text x="1834" y="336" font-size="12" font-weight="700" fill="#EA580C" text-anchor="end">mail</text>
+
+    <rect x="1420" y="387" width="430" height="62" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+    <rect x="1433" y="401" width="6" height="34" rx="3" fill="#EA580C"/>
+    <text x="1452" y="414" font-size="17" font-weight="700" fill="#111827">Brevo</text>
+    <text x="1452" y="435" font-size="13.5" fill="#6B7280">newsletter sign-ups</text>
+    <text x="1834" y="414" font-size="12" font-weight="700" fill="#EA580C" text-anchor="end">newsletter</text>
+
+    <rect x="1420" y="465" width="430" height="62" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+    <rect x="1433" y="479" width="6" height="34" rx="3" fill="#DC2626"/>
+    <text x="1452" y="492" font-size="17" font-weight="700" fill="#111827">Sentry</text>
+    <text x="1452" y="513" font-size="13.5" fill="#6B7280">errors and performance, from server and browser</text>
+    <text x="1834" y="492" font-size="12" font-weight="700" fill="#DC2626" text-anchor="end">monitoring</text>
+
+    <rect x="1420" y="543" width="430" height="62" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+    <rect x="1433" y="557" width="6" height="34" rx="3" fill="#7C3AED"/>
+    <text x="1452" y="570" font-size="17" font-weight="700" fill="#111827">Fathom</text>
+    <text x="1452" y="591" font-size="13.5" fill="#6B7280">cookie-less analytics, only after consent</text>
+    <text x="1834" y="570" font-size="12" font-weight="700" fill="#7C3AED" text-anchor="end">analytics</text>
+
+    <rect x="1420" y="621" width="430" height="62" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+    <rect x="1433" y="635" width="6" height="34" rx="3" fill="#0891B2"/>
+    <text x="1452" y="648" font-size="17" font-weight="700" fill="#111827">Zenodo</text>
+    <text x="1452" y="669" font-size="13.5" fill="#6B7280">publication files, downloaded from zenodo.org</text>
+    <text x="1834" y="648" font-size="12" font-weight="700" fill="#0891B2" text-anchor="end">research data</text>
+
+    <rect x="1420" y="699" width="430" height="62" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+    <rect x="1433" y="713" width="6" height="34" rx="3" fill="#DB2777"/>
+    <text x="1452" y="726" font-size="17" font-weight="700" fill="#111827">Gumlet</text>
+    <text x="1452" y="747" font-size="13.5" fill="#6B7280">optimised images, video streaming after consent</text>
+    <text x="1834" y="726" font-size="12" font-weight="700" fill="#DB2777" text-anchor="end">media</text>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Arrows: server side only (grey) -->
+  <!-- ================================================================ -->
+  <g stroke="#374151" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- edge and application -->
+    <line x1="657" y1="335" x2="673" y2="335"/>
+    <!-- website, downloads, forms and Payload -->
+    <line x1="788" y1="390" x2="788" y2="428"/>
+    <line x1="975" y1="390" x2="975" y2="428"/>
+    <line x1="1162" y1="390" x2="1162" y2="428"/>
+    <!-- Payload and MongoDB -->
+    <line x1="820" y1="612" x2="820" y2="866"/>
+    <!-- Payload and Blob -->
+    <line x1="1117" y1="612" x2="1117" y2="668"/>
+    <!-- forms to Resend and Brevo -->
+    <line x1="1247" y1="340" x2="1408" y2="340"/>
+    <path d="M1352 340 V418 H1408"/>
+    <!-- application to Sentry -->
+    <line x1="1265" y1="496" x2="1408" y2="496"/>
+    <!-- Gumlet and Blob -->
+    <line x1="1277" y1="730" x2="1408" y2="730"/>
+  </g>
+  <g fill="#374151">
+    <polygon points="645,335 657,329 657,341"/>
+    <polygon points="685,335 673,329 673,341"/>
+    <polygon points="788,378 782,390 794,390"/>
+    <polygon points="788,440 782,428 794,428"/>
+    <polygon points="975,378 969,390 981,390"/>
+    <polygon points="975,440 969,428 981,428"/>
+    <polygon points="1162,378 1156,390 1168,390"/>
+    <polygon points="1162,440 1156,428 1168,428"/>
+    <polygon points="820,600 814,612 826,612"/>
+    <polygon points="820,878 814,866 826,866"/>
+    <polygon points="1117,600 1111,612 1123,612"/>
+    <polygon points="1117,680 1111,668 1123,668"/>
+    <polygon points="1420,340 1408,334 1408,346"/>
+    <polygon points="1420,418 1408,412 1408,424"/>
+    <polygon points="1420,496 1408,490 1408,502"/>
+    <polygon points="1265,730 1277,724 1277,736"/>
+    <polygon points="1420,730 1408,724 1408,736"/>
+  </g>
+  <g font-size="12.5" fill="#374151">
+    <text x="1343" y="331" text-anchor="middle">form entries</text>
+    <text x="1362" y="409">sign-ups</text>
+    <text x="1343" y="487" text-anchor="middle">errors</text>
+    <text x="1343" y="721" text-anchor="middle">fetches originals</text>
+  </g>
+  <text x="808" y="735" font-size="14" fill="#374151" text-anchor="end">reads published content</text>
+  <text x="1131" y="671" font-size="13" fill="#374151">document files</text>
+
+  <!-- ================================================================ -->
+  <!-- Arrows: sent or received by the browser (blue) -->
+  <!-- ================================================================ -->
+  <g stroke="#2563EB" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1: asks for a page -->
+    <line x1="250" y1="318" x2="443" y2="318"/>
+    <!-- 3: finished page -->
+    <line x1="455" y1="352" x2="262" y2="352"/>
+    <!-- 4: services -->
+    <path d="M150 278 V150 H1885 V730 H1862"/>
+    <line x1="1885" y1="496" x2="1862" y2="496"/>
+    <line x1="1885" y1="574" x2="1862" y2="574"/>
+    <line x1="1885" y1="652" x2="1862" y2="652"/>
+  </g>
+  <g fill="#2563EB">
+    <polygon points="455,318 443,312 443,324"/>
+    <polygon points="250,352 262,346 262,358"/>
+    <polygon points="150,290 144,278 156,278"/>
+    <polygon points="1850,496 1862,490 1862,502"/>
+    <polygon points="1850,574 1862,568 1862,580"/>
+    <polygon points="1850,652 1862,646 1862,658"/>
+    <polygon points="1850,730 1862,724 1862,736"/>
+  </g>
+  <text x="289" y="302" font-size="14" fill="#2563EB">asks for a page</text>
+  <text x="289" y="381" font-size="14" font-weight="700" fill="#2563EB">finished page (HTML)</text>
+  <text x="201" y="138" font-size="14" fill="#2563EB">The browser then loads images, videos and research files directly from these services, and reports to analytics and monitoring</text>
+
+  <!-- ================================================================ -->
+  <!-- Step numbers -->
+  <!-- ================================================================ -->
+  <g>
+    <circle cx="272" cy="297" r="10" fill="#2563EB"/>
+    <circle cx="665" cy="308" r="10" fill="#374151"/>
+    <circle cx="272" cy="376" r="10" fill="#2563EB"/>
+    <circle cx="184" cy="133" r="10" fill="#2563EB"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="272" y="301.5">1</text>
+    <text x="665" y="312.5">2</text>
+    <text x="272" y="380.5">3</text>
+    <text x="184" y="137.5">4</text>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- Step by step -->
+  <!-- ================================================================ -->
+  <rect x="1420" y="790" width="430" height="252" rx="12" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="1442" y="822" font-size="16" font-weight="700" fill="#111827">Step by step</text>
+  <g>
+    <circle cx="1452" cy="847" r="10" fill="#2563EB"/>
+    <circle cx="1452" cy="875" r="10" fill="#374151"/>
+    <circle cx="1452" cy="922" r="10" fill="#2563EB"/>
+    <circle cx="1452" cy="950" r="10" fill="#2563EB"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="1452" y="851.5">1</text>
+    <text x="1452" y="879.5">2</text>
+    <text x="1452" y="926.5">3</text>
+    <text x="1452" y="954.5">4</text>
+  </g>
+  <g font-size="13.5" fill="#374151">
+    <text x="1472" y="852">The browser asks Vercel for a page.</text>
+    <text x="1472" y="880">Only if the page is not in the cache yet: the</text>
+    <text x="1472" y="899">application builds it with content from MongoDB.</text>
+    <text x="1472" y="927">The finished page (HTML) goes back to the browser.</text>
+    <text x="1472" y="955">The browser loads images, videos and research</text>
+    <text x="1472" y="974">files directly from the services.</text>
+  </g>
+  <text x="1442" y="1005" font-size="13.5" font-weight="700" fill="#111827">The browser never talks to the database: only the</text>
+  <text x="1442" y="1024" font-size="13.5" font-weight="700" fill="#111827">application does. Visitors only read.</text>
+
+  <!-- ================================================================ -->
+  <!-- Legend -->
+  <!-- ================================================================ -->
+  <g font-size="14" fill="#374151">
+    <line x1="50" y1="925" x2="92" y2="925" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="102,925 90,919 90,931" fill="#2563EB"/>
+    <text x="116" y="930">sent or received by the browser</text>
+
+    <line x1="50" y1="957" x2="92" y2="957" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="102,957 90,951 90,963" fill="#374151"/>
+    <text x="116" y="962">server side only</text>
+
+    <line x1="62" y1="989" x2="90" y2="989" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="50,989 62,983 62,995" fill="#374151"/>
+    <polygon points="102,989 90,983 90,995" fill="#374151"/>
+    <text x="116" y="994">asks and gets an answer</text>
+
+    <rect x="50" y="1011" width="52" height="22" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="116" y="1027">stored data</text>
+  </g>
+</svg>

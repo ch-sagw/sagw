@@ -21,6 +21,7 @@ export type InterfaceFooterPropTypes = {
   // RenderFooter / FooterComponent.
   contact: Omit<InterfaceFooterContact, 'mail'>;
   hasMail?: boolean;
+  hideNavigation?: boolean;
   resolveMailtoAction?: InterfaceResolveMailtoAction;
   tenantId: string;
   homeLink?: string;
@@ -43,9 +44,6 @@ export const Footer = async (props: InterfaceFooterPropTypes): Promise<React.JSX
     locale,
     metanav: props.metaNav,
     navigation: props.navigation,
-    options: {
-      includeMainNavItems: false,
-    },
     payload,
   });
 

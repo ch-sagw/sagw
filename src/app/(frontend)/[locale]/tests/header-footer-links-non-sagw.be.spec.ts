@@ -174,6 +174,17 @@ test.describe('Header/Footer links (non-sagw)', () => {
                   },
                 ],
               },
+
+              // level 1 without sub-navigation: must be rendered in the
+              // footer as well
+              {
+                description: simpleRteConfig('Description'),
+                navItemLink: {
+                  documentId: level1.id,
+                  slug: 'overviewPage',
+                },
+                navItemText: simpleRteConfig('[test]nav-level1:link'),
+              },
             ],
           },
           tenant: tenant.id,
@@ -278,6 +289,23 @@ test.describe('Header/Footer links (non-sagw)', () => {
     await expect(pathnameFromLinkHref(link4Footer))
       .toStrictEqual(`/de/tenant-${time}/o1-${time}/d1-${time}/d2-${time}`);
 
+    // level 1 without sub-navigation is rendered in header and footer
+    const linkLevel1Header = await page.getByRole('link', {
+      name: '[test]nav-level1:link',
+    })
+      .nth(0)
+      .getAttribute('href');
+    const linkLevel1Footer = await page.getByRole('link', {
+      name: '[test]nav-level1:link',
+    })
+      .nth(1)
+      .getAttribute('href');
+
+    await expect(pathnameFromLinkHref(linkLevel1Header))
+      .toStrictEqual(`/de/tenant-${time}/o1-${time}`);
+    await expect(pathnameFromLinkHref(linkLevel1Footer))
+      .toStrictEqual(`/de/tenant-${time}/o1-${time}`);
+
     // #########################################
     // verify correct url rendering: it
     // #########################################
@@ -347,6 +375,23 @@ test.describe('Header/Footer links (non-sagw)', () => {
       .toStrictEqual(`/it/tenant-${time}/o1-it-${time}/d1-it-${time}/d2-it-${time}`);
     await expect(pathnameFromLinkHref(link4FooterIt))
       .toStrictEqual(`/it/tenant-${time}/o1-it-${time}/d1-it-${time}/d2-it-${time}`);
+
+    // level 1 without sub-navigation is rendered in header and footer
+    const linkLevel1HeaderIt = await page.getByRole('link', {
+      name: '[test]nav-level1:link',
+    })
+      .nth(0)
+      .getAttribute('href');
+    const linkLevel1FooterIt = await page.getByRole('link', {
+      name: '[test]nav-level1:link',
+    })
+      .nth(1)
+      .getAttribute('href');
+
+    await expect(pathnameFromLinkHref(linkLevel1HeaderIt))
+      .toStrictEqual(`/it/tenant-${time}/o1-it-${time}`);
+    await expect(pathnameFromLinkHref(linkLevel1FooterIt))
+      .toStrictEqual(`/it/tenant-${time}/o1-it-${time}`);
 
   });
 });

@@ -4384,6 +4384,10 @@ export interface Footer {
   legal: InterfaceFooterLegal;
   contact: InterfaceFooterContact;
   socialLinks?: InterfaceFooterSocialLinks;
+  /**
+   * If enabled, the navigation is not shown in the footer. Note: the footer navigation is only shown if at least one main navigation item in the header has sub-navigation items.
+   */
+  hideNavigation?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -6530,6 +6534,7 @@ export interface FooterSelect<T extends boolean = true> {
   legal?: T | InterfaceFooterLegalSelect<T>;
   contact?: T | InterfaceFooterContactSelect<T>;
   socialLinks?: T | InterfaceFooterSocialLinksSelect<T>;
+  hideNavigation?: T;
   updatedAt?: T;
   createdAt?: T;
 }
