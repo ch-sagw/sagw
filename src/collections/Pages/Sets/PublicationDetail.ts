@@ -9,6 +9,7 @@ import { versions } from '@/field-templates/versions';
 import { lockDocuments } from '@/field-templates/lockDocuments';
 import { excludeBlocksFilterSingle } from '@/utilities/blockFilters';
 import { validateUniqueBlocksSingle } from '@/hooks-payload/validateUniqueBlocks';
+import { validateRelationshipRequiredInDefaultLocale } from '@/hooks-payload/validateRequiredInDefaultLocale';
 import { genericPageHooks } from '@/hooks-payload/genericPageHooks';
 import { genericPageFields } from '@/field-templates/genericPageFields';
 import { pageAccess } from '@/access/pages';
@@ -78,14 +79,19 @@ export const PublicationDetailPage: CollectionConfig = {
                   },
                   fields: [
                     {
+                      // Translators have no access to the images
+                      // collection, so they can not set a cover.
                       access: fieldAccessNonLocalizableField,
                       admin: {
-                        description: 'This image will be used for the teasers on the overview page.',
+                        description: 'This image will be used for the teasers on the overview page. Required in German. In the other languages it is optional: add an image if the publication has its own cover in that language, otherwise the German image is used.',
                       },
+                      localized: true,
                       name: 'image',
                       relationTo: 'images',
-                      required: true,
                       type: 'relationship',
+
+                      // required in the default locale only
+                      validate: validateRelationshipRequiredInDefaultLocale,
                     },
                     {
                       access: fieldAccessNonLocalizableField,

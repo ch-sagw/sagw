@@ -63,9 +63,13 @@ export const convertPayloadPublicationsPagesToFeItems = ({
       }
     }
 
-    const image = typeof publicationsPage.overviewPageProps.image === 'string'
-      ? undefined
-      : publicationsPage.overviewPageProps.image;
+    // The image is localized and only required in the default locale. It
+    // can be missing if a publication has no image in the current and in
+    // the default locale.
+    const payloadImage = publicationsPage.overviewPageProps.image;
+    const image = payloadImage && typeof payloadImage === 'object'
+      ? payloadImage
+      : undefined;
 
     const returnPublicationPage: InterfacePublicationsListItemPropTypes = {
       categorization: {
