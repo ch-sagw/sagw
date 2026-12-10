@@ -1,6 +1,6 @@
 {
   "name": "sagw",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "description": "Codebase for SAGW websites.",
   "author": "Vorhall KlG <info@vorhall.com> (https://vorhall.com)",
   "license": "MIT",
@@ -38,6 +38,10 @@
     "generate:component": "tsx convenience/generate-component/index",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate:local": "cross-env NODE_OPTIONS=--no-deprecation ENV=local payload migrate",
+    "migrate:local:status": "cross-env NODE_OPTIONS=--no-deprecation ENV=local payload migrate:status",
+    "migrate:local:down": "cross-env NODE_OPTIONS=--no-deprecation ENV=local payload migrate:down",
     "lint:js": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "lint:scss": "stylelint '**/*.scss'",
     "lint": "npm run lint:js && npm run lint:scss",

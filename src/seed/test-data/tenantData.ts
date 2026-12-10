@@ -686,11 +686,13 @@ export const addDataForTenant = async (props: InterfaceAddDataForTenantProps): P
       },
       navigation: {
         navItems: [
+
+          // home link: in the footer, it is only shown on small viewports
           {
             description: simpleRteConfig(''),
             navItemLink: {
-              documentId: navLinkDetail1.id,
-              slug: 'detailPage',
+              documentId: home.id,
+              slug: 'homePage',
             },
             navItemText: simpleRteConfig('Home'),
           },

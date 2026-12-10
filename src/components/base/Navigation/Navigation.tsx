@@ -16,8 +16,17 @@ import { useTranslations } from 'next-intl';
 
 export type InterfaceHoveredItemCallbackType = Record<string, string | undefined>;
 
+export type InterfaceNavigationSection = InterfaceNavigationItemPropTypes & {
+
+  /**
+   * Hide the section on large viewports. Used in the footer, where the
+   * home link is only shown on small viewports.
+   */
+  hideOnLargeViewport?: boolean;
+};
+
 export type InterfaceNavigationPropTypes = {
-  sections: InterfaceNavigationItemPropTypes[];
+  sections: InterfaceNavigationSection[];
   footer: boolean;
   className?: string;
   colorMode: ColorMode;
@@ -122,8 +131,14 @@ export const Navigation = forwardRef<HTMLElement, InterfaceNavigationPropTypes>(
       })}
     >
       <ul className={styles.list}>
-        {sections.map((section: InterfaceNavigationItemPropTypes, key: number) => (
-          <li key={key}>
+        {sections.map((section: InterfaceNavigationSection, key: number) => (
+          <li
+            key={key}
+            className={section.hideOnLargeViewport
+              ? styles.hideOnLarge
+              : undefined
+            }
+          >
             <NavigationItem
               colorMode={colorMode}
               className={styles.item}

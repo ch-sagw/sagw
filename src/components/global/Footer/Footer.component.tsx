@@ -15,7 +15,7 @@ import {
 
 import { FooterContact } from '@/components/base/FooterContact/FooterContact';
 import {
-  InterfaceNavigationPropTypes, Navigation,
+  InterfaceNavigationPropTypes, InterfaceNavigationSection, Navigation,
 } from '@/components/base/Navigation/Navigation';
 import {
   InterfaceMetanavItem, InterfaceMetanavPropTypes, Metanav,
@@ -35,6 +35,10 @@ import { openConsentOverlayEventName } from '@/components/helpers/cookies';
 import { type InterfaceResolveMailtoAction } from '@/components/helpers/writeEmail';
 import { useTranslations } from 'next-intl';
 
+// A level 1 navigation entry which links to a page of this collection is
+// the home link.
+const homePageCollectionSlug = 'homePage';
+
 export type InterfaceFooterComponentPropTypes = {
   consentOverlay: Omit<InterfaceConsentOverlayClientPropTypes, 'onClose' | 'onConsentGiven'>;
   // mail is stripped server-side (RenderFooter) so the address never
@@ -44,6 +48,7 @@ export type InterfaceFooterComponentPropTypes = {
   dataPrivacyUrl: string;
   fg?: boolean;
   hasMail?: boolean;
+  hideNavigation?: boolean;
   homeLink?: string;
   impressumUrl: string;
   legal: InterfaceFooterLegal;
@@ -63,6 +68,7 @@ export const FooterComponent = ({
   dataPrivacyUrl,
   fg,
   hasMail,
+  hideNavigation,
   legal,
   homeLink,
   impressumUrl,
@@ -203,33 +209,47 @@ export const FooterComponent = ({
       : [],
   };
 
+  // The footer navigation is only shown if at least one level 1 entry
+  // has sub-navigation entries and the authors did not hide it.
+  const hasSubNavigation = navigation.navItems.some((navItem) => navItem.subNavItems && navItem.subNavItems.length > 0);
+  const showNavigation = !hideNavigation && hasSubNavigation;
+
+  const getLinkUrl = (documentId?: string | null): string => (documentId
+    ? linkUrls[documentId] || ''
+    : '');
+
   const navigationProps: InterfaceNavigationPropTypes = {
     colorMode: 'dark',
     footer: true,
-    sections: navigation.navItems
-      .filter((navItem) => navItem.subNavItems && navItem.subNavItems.length > 0)
-      .map((navItem, index) => ({
-        colorMode: 'dark',
-        expandableId: `expandable-id-${index}`,
-        footer: true,
-        items: navItem.subNavItems
-          ? navItem.subNavItems.map((subnavItem) => {
-            const documentId = subnavItem.navItemLink?.documentId;
-            const href = documentId
-              ? linkUrls[documentId] || ''
-              : '';
+    sections: navigation.navItems.map((navItem, index): InterfaceNavigationSection => {
+      const text = rteToHtml(navItem.navItemText) || '';
 
-            return {
-              colorMode: 'dark',
-              footer: false,
-              link: href,
-              text: rteToHtml(subnavItem.navItemText),
-            };
-          })
-          : [],
-        setExpanded: undefined,
-        text: rteToHtml(navItem.navItemText) || '',
-      })),
+      // level 1 with subnav items
+      if (navItem.subNavItems && navItem.subNavItems.length > 0) {
+        return {
+          colorMode: 'dark',
+          expandableId: `expandable-id-${index}`,
+          footer: true,
+          items: navItem.subNavItems.map((subnavItem) => ({
+            link: getLinkUrl(subnavItem.navItemLink?.documentId),
+            text: rteToHtml(subnavItem.navItemText),
+          })),
+          setExpanded: undefined,
+          text,
+        };
+      }
+
+      // level 1 without subnav items: rendered as a direct link.
+      // Exception: the link to the home page is only shown on small
+      // viewports.
+      return {
+        colorMode: 'dark',
+        footer: true,
+        hideOnLargeViewport: navItem.navItemLink?.slug === homePageCollectionSlug,
+        link: getLinkUrl(navItem.navItemLink?.documentId),
+        text,
+      };
+    }),
   };
 
   const logoProps = {
@@ -255,10 +275,12 @@ export const FooterComponent = ({
           className={styles.contact}
         />
 
-        <Navigation
-          {...navigationProps}
-          className={styles.navigation}
-        />
+        {showNavigation &&
+          <Navigation
+            {...navigationProps}
+            className={styles.navigation}
+          />
+        }
       </div>
 
       <div className={styles.meta}>

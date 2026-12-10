@@ -517,6 +517,37 @@ const hideStatusMessage = async({
   };
 };
 
+// sets the "Hide footer navigation" checkbox of the tenant's footer
+const setFooterHideNavigation = async({
+  hideNavigation,
+  tenant,
+}: {
+  hideNavigation: boolean;
+  tenant: string;
+}): Promise<void> => {
+  const payload = await getPayloadCached();
+  const footer = await payload.find({
+    collection: 'footer',
+    where: {
+      tenant: {
+        equals: tenant,
+      },
+    },
+  });
+
+  if (footer.docs.length < 1) {
+    return;
+  }
+
+  await payload.update({
+    collection: 'footer',
+    data: {
+      hideNavigation,
+    },
+    id: footer.docs[0].id,
+  });
+};
+
 // ########################################################################
 // Helpers: Setup test pages
 // ########################################################################
@@ -4561,6 +4592,76 @@ test.describe('header with single language', () => {
 
     await expect(page)
       .toHaveScreenshot({
+        fullPage: true,
+      });
+  });
+});
+
+// Authors can hide the navigation in the footer with the checkbox
+// "Hide footer navigation" on the footer.
+test.describe('footer with hidden navigation', () => {
+  beforeEachAcceptCookies();
+
+  // the test hides the footer navigation of the seeded sagw tenant
+  test.afterEach(async () => {
+    const tenant = await getTenant();
+
+    if (tenant) {
+      await setFooterHideNavigation({
+        hideNavigation: false,
+        tenant,
+      });
+    }
+  });
+
+  test('sagw', async ({
+    page,
+  }) => {
+    await regenerateAllGenericData();
+
+    const time = (new Date())
+      .getTime();
+
+    const tenant = await getTenantId({
+      isSagw: true,
+      time,
+    });
+
+    const footer = page.getByRole('contentinfo');
+    const footerNavigation = footer.getByRole('navigation');
+
+    await page.goto('http://localhost:3000/de/impressum');
+    await page.waitForLoadState('networkidle');
+
+    // guard the test: the navigation is rendered as long as the checkbox
+    // is not checked
+    await expect(footerNavigation)
+      .toHaveCount(1);
+
+    await setFooterHideNavigation({
+      hideNavigation: true,
+      tenant,
+    });
+
+    await page.goto('http://localhost:3000/de/impressum');
+    await page.waitForLoadState('networkidle');
+
+    // guard the baseline: the navigation may not be rendered
+    await expect(footerNavigation)
+      .toHaveCount(0);
+
+    // only the footer is relevant. clip the full page screenshot instead of
+    // taking a screenshot of the footer element: the latter scrolls the
+    // footer into view, and the sticky header then overlaps the footer.
+    const footerBox = await footer.boundingBox();
+
+    if (!footerBox) {
+      throw new Error('footer is not rendered');
+    }
+
+    await expect(page)
+      .toHaveScreenshot({
+        clip: footerBox,
         fullPage: true,
       });
   });

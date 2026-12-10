@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>SAGW platform: the editor's path (condensed)</title>
+  <desc>Condensed view of what happens when an editor works in the Payload admin panel: changes pass Payload CMS before they are stored in MongoDB, files are uploaded directly to the file storage, publishing clears the page cache, and the database and files are backed up.</desc>
+
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+
+  <!-- ================================================================ -->
+  <!-- Header -->
+  <!-- ================================================================ -->
+  <text x="60" y="76" font-size="42" font-weight="700" fill="#111827">The editor's path</text>
+  <text x="60" y="116" font-size="22" fill="#6B7280">Every change passes Payload before it is stored. Publishing refreshes the public pages</text>
+
+  <!-- ================================================================ -->
+  <!-- Containers -->
+  <!-- ================================================================ -->
+  <rect x="540" y="240" width="800" height="570" rx="20" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <polygon points="570,286 584,262 598,286" fill="#111827"/>
+  <text x="610" y="285" font-size="22" font-weight="700" fill="#111827">Vercel</text>
+
+  <rect x="1500" y="240" width="360" height="570" rx="20" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="1530" y="285" font-size="22" font-weight="700" fill="#111827">OVH</text>
+
+  <!-- ================================================================ -->
+  <!-- Editor -->
+  <!-- ================================================================ -->
+  <rect x="60" y="370" width="260" height="140" rx="14" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+  <circle cx="105" cy="420" r="13" fill="#111827"/>
+  <path d="M80 468 a25 25 0 0 1 50 0 z" fill="#111827"/>
+  <text x="150" y="434" font-size="26" font-weight="700" fill="#111827">Editor</text>
+  <text x="150" y="464" font-size="17" fill="#6B7280">web browser</text>
+
+  <!-- ================================================================ -->
+  <!-- Application -->
+  <!-- ================================================================ -->
+  <rect x="580" y="310" width="720" height="220" rx="14" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
+  <text x="600" y="348" font-size="20" font-weight="700" fill="#111827">Next.js application</text>
+
+  <rect x="600" y="375" width="280" height="130" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="740" y="434" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Payload admin panel</text>
+  <text x="740" y="464" font-size="15" fill="#374151" text-anchor="middle">edit, translate, publish</text>
+
+  <rect x="1000" y="375" width="280" height="130" rx="12" fill="#111827"/>
+  <text x="1140" y="424" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Payload CMS</text>
+  <text x="1140" y="453" font-size="14" fill="#9CA3AF" text-anchor="middle">checks access, validates,</text>
+  <text x="1140" y="473" font-size="14" fill="#9CA3AF" text-anchor="middle">keeps versions</text>
+
+  <!-- ================================================================ -->
+  <!-- File storage and page cache -->
+  <!-- ================================================================ -->
+  <rect x="600" y="640" width="280" height="130" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="740" y="698" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">File storage</text>
+  <text x="740" y="728" font-size="15" fill="#374151" text-anchor="middle">images, PDFs, videos</text>
+
+  <rect x="1000" y="640" width="280" height="130" rx="14" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="1140" y="698" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Page cache</text>
+  <text x="1140" y="728" font-size="15" fill="#6B7280" text-anchor="middle">the public pages</text>
+
+  <!-- ================================================================ -->
+  <!-- MongoDB and backups -->
+  <!-- ================================================================ -->
+  <rect x="1540" y="360" width="280" height="160" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="1680" y="424" font-size="24" font-weight="700" fill="#111827" text-anchor="middle">MongoDB</text>
+  <text x="1680" y="456" font-size="16" fill="#374151" text-anchor="middle">content, users, versions</text>
+  <text x="1680" y="480" font-size="14" fill="#6B7280" text-anchor="middle">reached only by the application</text>
+
+  <rect x="1540" y="640" width="280" height="130" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="1680" y="698" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">Backups</text>
+  <text x="1680" y="728" font-size="15" fill="#374151" text-anchor="middle">object storage</text>
+
+  <!-- ================================================================ -->
+  <!-- Arrows: server side only (grey) -->
+  <!-- ================================================================ -->
+  <g stroke="#374151" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="894" y1="440" x2="986" y2="440"/>
+    <line x1="1294" y1="440" x2="1526" y2="440"/>
+    <line x1="1140" y1="505" x2="1140" y2="626"/>
+  </g>
+  <g fill="#374151">
+    <polygon points="880,440 894,433 894,447"/>
+    <polygon points="1000,440 986,433 986,447"/>
+    <polygon points="1280,440 1294,433 1294,447"/>
+    <polygon points="1540,440 1526,433 1526,447"/>
+    <polygon points="1140,640 1133,626 1147,626"/>
+  </g>
+  <text x="1420" y="423" font-size="15" fill="#374151" text-anchor="middle">reads and writes</text>
+  <text x="1122" y="592" font-size="15" fill="#374151" text-anchor="end">publishing clears the cache</text>
+
+  <!-- ================================================================ -->
+  <!-- Arrows: sent or received by the browser (blue) -->
+  <!-- ================================================================ -->
+  <g stroke="#2563EB" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="320" y1="418" x2="586" y2="418"/>
+    <line x1="600" y1="462" x2="334" y2="462"/>
+    <path d="M190 510 V705 H586"/>
+  </g>
+  <g fill="#2563EB">
+    <polygon points="600,418 586,411 586,425"/>
+    <polygon points="320,462 334,455 334,469"/>
+    <polygon points="600,705 586,698 586,712"/>
+  </g>
+  <text x="345" y="402" font-size="17" fill="#2563EB">edits and publishes</text>
+  <text x="345" y="492" font-size="17" font-weight="700" fill="#2563EB">admin interface</text>
+  <text x="208" y="690" font-size="17" fill="#2563EB">direct file uploads</text>
+
+  <!-- ================================================================ -->
+  <!-- Arrows: backups (green, dashed) -->
+  <!-- ================================================================ -->
+  <g stroke="#059669" stroke-width="2.5" fill="none" stroke-dasharray="8 7" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1680" y1="520" x2="1680" y2="626"/>
+    <path d="M740 770 V865 H1680 V784"/>
+  </g>
+  <g fill="#059669">
+    <polygon points="1680,640 1673,626 1687,626"/>
+    <polygon points="1680,770 1673,784 1687,784"/>
+  </g>
+  <text x="1696" y="585" font-size="15" fill="#059669">backup</text>
+  <text x="1210" y="852" font-size="15" fill="#059669" text-anchor="middle">file backups</text>
+
+  <!-- ================================================================ -->
+  <!-- Legend -->
+  <!-- ================================================================ -->
+  <g font-size="15" fill="#374151">
+    <line x1="60" y1="985" x2="102" y2="985" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="114,985 100,978 100,992" fill="#2563EB"/>
+    <text x="128" y="990">sent or received by the browser</text>
+
+    <line x1="420" y1="985" x2="462" y2="985" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="474,985 460,978 460,992" fill="#374151"/>
+    <text x="488" y="990">server side only</text>
+
+    <line x1="660" y1="985" x2="702" y2="985" stroke="#059669" stroke-width="2.5" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <polygon points="714,985 700,978 700,992" fill="#059669"/>
+    <text x="728" y="990">backup</text>
+
+    <rect x="830" y="974" width="52" height="22" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="896" y="990">stored data</text>
+  </g>
+  <text x="1860" y="990" font-size="14" fill="#9CA3AF" text-anchor="end">Not shown: Gumlet, Zenodo, Resend, Sentry, Slack, monthly assets cleanup</text>
+</svg>

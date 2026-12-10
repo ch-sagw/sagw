@@ -7,6 +7,7 @@ import {
   Team,
 } from '@/payload-types';
 import { getPayloadCached } from '@/utilities/getPayloadCached';
+import { getEventTimeStatus } from '@/utilities/eventTimeStatus';
 import {
   BasePayload, CollectionSlug, DataFromCollectionSlug,
   PaginatedDocs,
@@ -62,17 +63,9 @@ export const fetchEventDetailPages = async ({
     },
   });
 
-  // Filter out events older than yesterday
-  const yesterday = new Date();
-
-  yesterday.setDate(yesterday.getDate() - 1);
-  yesterday.setHours(23, 59, 59, 999);
-
-  const filteredDocs = eventPages.docs.filter((eventPage) => {
-    const eventDate = new Date(eventPage.eventDetails.date);
-
-    return eventDate > yesterday;
-  });
+  // Filter out past events. Multi-day events stay until their last day
+  // is over.
+  const filteredDocs = eventPages.docs.filter((eventPage) => getEventTimeStatus(eventPage.eventDetails) === 'upcoming');
 
   // Apply limit if specified and greater than 0
   if ((limit && limit > 0) && !project) {

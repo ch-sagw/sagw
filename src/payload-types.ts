@@ -2420,9 +2420,9 @@ export interface PublicationDetailPage {
   parentPage: InterfaceInternalLinkValue;
   overviewPageProps: {
     /**
-     * This image will be used for the teasers on the overview page.
+     * This image will be used for the teasers on the overview page. Required in German. In the other languages it is optional: add an image if the publication has its own cover in that language, otherwise the German image is used.
      */
-    image: string | Image;
+    image?: (string | null) | Image;
     /**
      * The same date shown in the asset (Documents or Zenodo Documents) should be added.
      */
@@ -4385,6 +4385,10 @@ export interface Footer {
   legal: InterfaceFooterLegal;
   contact: InterfaceFooterContact;
   socialLinks?: InterfaceFooterSocialLinks;
+  /**
+   * If enabled, the navigation is not shown in the footer. Note: the footer navigation is only shown if at least one main navigation item in the header has sub-navigation items.
+   */
+  hideNavigation?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -6532,6 +6536,7 @@ export interface FooterSelect<T extends boolean = true> {
   legal?: T | InterfaceFooterLegalSelect<T>;
   contact?: T | InterfaceFooterContactSelect<T>;
   socialLinks?: T | InterfaceFooterSocialLinksSelect<T>;
+  hideNavigation?: T;
   updatedAt?: T;
   createdAt?: T;
 }

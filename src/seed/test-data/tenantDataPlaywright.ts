@@ -74,12 +74,14 @@ export const addPlaywrightHeaderData = async ({
   detail1,
   detail2,
   detail3,
+  home,
 }: {
   payload: BasePayload,
   tenant: string;
   detail1: string;
   detail2: string;
   detail3: string;
+  home: string;
 }): Promise<void> => {
   await payload.create({
     collection: 'header',
@@ -111,11 +113,13 @@ export const addPlaywrightHeaderData = async ({
       },
       navigation: {
         navItems: [
+
+          // home link: in the footer, it is only shown on small viewports
           {
             description: simpleRteConfig(''),
             navItemLink: {
-              documentId: detail1,
-              slug: 'detailPage',
+              documentId: home,
+              slug: 'homePage',
             },
             navItemText: simpleRteConfig('Home'),
           },
@@ -499,6 +503,7 @@ export const addPlaywrightDataForTenant = async (props: InterfaceAddDataForTenan
     detail1: navLinkDetail1.id,
     detail2: navLinkDetail2.id,
     detail3: navLinkDetail3.id,
+    home: home.id,
     payload,
     tenant: tenantId,
   });

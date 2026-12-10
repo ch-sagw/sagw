@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.13.1](https://github.com/ch-sagw/sagw/compare/v1.13.0...v1.13.1) (2026-12-05)
+
+
+### Chore
+
+* add fixture images ([df9e9e8](https://github.com/ch-sagw/sagw/commit/df9e9e8a5407b2b7683c417190060e665d05f5e1))
+
+
+### Test
+
+* fix tests by readding missing image in local blob-store ([cd081a7](https://github.com/ch-sagw/sagw/commit/cd081a7d7d70c074b14d56812fe3d55b442a4d6d))
+* updates screenshots ([79675bc](https://github.com/ch-sagw/sagw/commit/79675bcabd9037aa94d039b65bb85e34c08c6e01))
+
 ## [1.13.0](https://github.com/ch-sagw/sagw/compare/v1.12.0...v1.13.0) (2026-12-03)
 
 

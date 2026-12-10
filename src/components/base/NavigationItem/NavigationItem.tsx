@@ -369,7 +369,8 @@ export const NavigationItem = ({
           />
         }
 
-        {/* Render link */}
+        {/* Render link. In the footer large viewport, the link takes the
+            place of the column title. */}
         {!items &&
           <Button
             text={text}
@@ -380,7 +381,10 @@ export const NavigationItem = ({
             colorMode={colorMode}
             element='link'
             href={link}
-            className={styles.buttonLevel1}
+            className={footer && !smallBreakpoint
+              ? styles.footerColumnTitleLink
+              : styles.buttonLevel1
+            }
             prefetch={true}
           />
         }
