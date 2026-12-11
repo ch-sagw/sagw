@@ -2238,6 +2238,7 @@ export interface EventDetailPage {
       | (
           | InterfaceTextBlock
           | InterfaceDownloadsBlock
+          | InterfaceImageBlock
           | InterfaceFormBlock
           | InterfaceCtaLinkBlock
           | InterfaceNotificationBlock
@@ -6110,6 +6111,7 @@ export interface EventDetailPageSelect<T extends boolean = true> {
           | {
               textBlock?: T | InterfaceTextBlockSelect<T>;
               downloadsBlock?: T | InterfaceDownloadsBlockSelect<T>;
+              imageBlock?: T | InterfaceImageBlockSelect<T>;
               formBlock?: T | InterfaceFormBlockSelect<T>;
               ctaLinkBlock?: T | InterfaceCtaLinkBlockSelect<T>;
               notificationBlock?: T | InterfaceNotificationBlockSelect<T>;

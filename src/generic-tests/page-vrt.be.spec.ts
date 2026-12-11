@@ -1446,6 +1446,11 @@ const setupEventDetailPage = async ({
     tenant: tenantId,
   });
 
+  const image = await generateImage({
+    payload,
+    tenant: tenantId,
+  });
+
   // add content
   await payload.update({
     collection: 'eventDetailPage',
@@ -1473,6 +1478,15 @@ const setupEventDetailPage = async ({
               },
             ],
             subtitle: simpleRteConfig('Dieser Artikel ist Teil von folgender Bulletin-Ausgabe'),
+          },
+
+          // image
+          {
+            alignment: 'center',
+            blockType: 'imageBlock',
+            caption: simpleRteConfig('Some caption'),
+            credits: simpleRteConfig('Some credits'),
+            image,
           },
 
           // form
