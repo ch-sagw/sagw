@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.14.0](https://github.com/ch-sagw/sagw/compare/v1.13.1...v1.14.0) (2026-12-11)
+
+
+### Documentation
+
+* add infrastructure diagrams ([cf82ef7](https://github.com/ch-sagw/sagw/commit/cf82ef7c402b95d731da6761d3c8e431af2f1497))
+* update infrastructure graphs ([fe3d761](https://github.com/ch-sagw/sagw/commit/fe3d76147cf22449712bb4b619a29345b56d45c7))
+* update infrastructure graphs ([f6793a5](https://github.com/ch-sagw/sagw/commit/f6793a5aceb857dda8b8a555f119dd9a498abdb8))
+* update infrastructure images ([df62fcf](https://github.com/ch-sagw/sagw/commit/df62fcffd2fedd8c3a5b71339eb99209c8dcf900))
+
+
+### Features
+
+* add past/upcoming filter and status column to events list ([#1403](https://github.com/ch-sagw/sagw/issues/1403)) ([a2d0c07](https://github.com/ch-sagw/sagw/commit/a2d0c07884a36e9d7fa29030761ab4d19e96ccf4))
+* allow image-block on event detail pages ([#1408](https://github.com/ch-sagw/sagw/issues/1408)) ([79d47f6](https://github.com/ch-sagw/sagw/commit/79d47f6e80d52431b5a6fef33503b6101327a5e3))
+* improve footer-nav items, show level-1 if at least one level-2 is present ([86ee191](https://github.com/ch-sagw/sagw/commit/86ee191a6611c276b21199e48ce36428c51a7e91))
+* localize publication image, implement payload db migrations ([df62fcf](https://github.com/ch-sagw/sagw/commit/df62fcffd2fedd8c3a5b71339eb99209c8dcf900))
+
+
+### Bug Fixes
+
+* keep ampersand in rte fields after saving, add test ([#1400](https://github.com/ch-sagw/sagw/issues/1400)) ([342fe91](https://github.com/ch-sagw/sagw/commit/342fe91195735a2fcc0f1cee7bb940a654c8df98))
+
 ## [1.13.1](https://github.com/ch-sagw/sagw/compare/v1.13.0...v1.13.1) (2026-12-05)
 
 
